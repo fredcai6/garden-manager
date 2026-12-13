@@ -1,0 +1,22 @@
+id: lettuce
+name: Lettuce
+emoji: 🥬
+kind: annual
+height_ft: [0.5, 1]
+spacing_in: 8
+days_to_harvest: [30, 60]
+sow_indoors_weeks: 4
+companions: [tomato, radish, pepper]
+notes: >
+  A good catch crop: sow in the gaps while tomatoes are small, and it is
+  eaten before they need the room. Bolts and goes bitter in summer heat.
+care:
+  - key: lettuce-harvest
+    title: "Harvest outer leaves of {name}"
+    every_days: 7
+    minutes: 3
+    why: Cut-and-come-again keeps it going for weeks.
+problems:
+  - name: Slugs and snails
+    signs: Ragged holes and slime trails, worst after rain.
+    action: Iron phosphate bait or a night-time hunt.

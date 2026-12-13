@@ -1,0 +1,28 @@
+# A made-up garden for tests and the public demo. Not a real place.
+name: Sunny Corner Demo Garden
+tagline: a made-up garden to show what the planner does
+region: socal-coastal
+location:
+  name: Somewhere sunny, CA
+  lat: 33.0
+  lon: -117.2
+  timezone: America/Los_Angeles
+# The demo always renders as if it were this day, with the saved forecast.
+freeze_today: 2027-05-15
+weather_source: file
+time_budget:
+  weekly_minutes: 30
+  big_session_minutes: 240
+  big_session_every_weeks: 5
+areas:
+  - id: bed
+    name: Raised bed
+    kind: bed
+    size_ft: [4, 8]
+    grid: {cols: 4, rows: 8, top_label: "⬆ North (tall plants)", bottom_label: "☀️ South"}
+    notes: Cedar, 12 inches deep, drip line with one emitter per square foot.
+  - id: patio
+    name: Patio pots
+    kind: pots
+questions:
+  - "Is the second basil getting enough sun behind the Sun Gold?"

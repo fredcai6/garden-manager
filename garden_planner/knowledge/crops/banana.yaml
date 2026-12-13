@@ -1,0 +1,21 @@
+id: banana
+name: Banana
+emoji: 🍌
+kind: perennial
+height_ft: [5, 12]
+notes: >
+  Grows fast in heat and stalls in winter. Tattered and browning lower leaves
+  are normal; cut them off at the trunk. A pot needs heavy feeding and water in
+  summer and much less in winter.
+care:
+  - key: banana-trim
+    title: "Trim dead leaves off {name}"
+    every_days: 60
+    minutes: 5
+    why: Tidier and fewer hiding spots for pests.
+  - key: banana-feed
+    title: "Feed {name}"
+    every_days: 30
+    minutes: 5
+    months: [4, 5, 6, 7, 8, 9]
+    why: Bananas are very hungry in the warm months.

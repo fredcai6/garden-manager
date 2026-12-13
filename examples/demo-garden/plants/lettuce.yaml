@@ -1,0 +1,12 @@
+id: lettuce
+name: Lettuce mix
+crop: lettuce
+area: bed
+cells: [B5, C5, B6, C6]
+planted: 2027-03-01
+status: ok
+summary: Still picking, but starting to stretch in the warmth. Pull by early June to give the peppers room.
+log:
+  - date: 2027-05-09
+    note: Big salad picking.
+    did: [lettuce-harvest]

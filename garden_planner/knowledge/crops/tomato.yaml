@@ -1,0 +1,49 @@
+id: tomato
+name: Tomato
+emoji: 🍅
+kind: annual
+height_ft: [4, 7]
+spacing_in: 24
+days_to_harvest: [55, 85]   # from transplant
+sow_indoors_weeks: 6
+companions: [basil, marigold, lettuce, parsley]
+notes: >
+  Plant deep: bury two thirds of the stem and it roots along it. Tall
+  indeterminate types go on the side that won't shade everything else. Water
+  deeply and evenly; swings between dry and soaked cause blossom-end rot and
+  split fruit.
+care:
+  - key: tomato-tie
+    title: "Tie up {name} and pinch suckers"
+    every_days: 7
+    minutes: 10
+    months: [4, 5, 6, 7, 8, 9, 10]
+    why: Keeps vines off the ground and air moving between plants.
+  - key: tomato-feed
+    title: "Feed {name}"
+    every_days: 21
+    minutes: 5
+    months: [4, 5, 6, 7, 8, 9]
+    why: Low-nitrogen, high-potassium food once fruit sets.
+  - key: tomato-leaves
+    title: "Strip the lower leaves of {name}"
+    every_days: 21
+    minutes: 5
+    months: [5, 6, 7, 8, 9]
+    why: Leaves touching soil are where blight starts.
+problems:
+  - name: Early blight
+    signs: Brown spots with rings on the lowest leaves, yellowing around them.
+    action: Pull spotted leaves, keep water off leaves, mulch so soil does not splash up.
+  - name: Powdery mildew
+    signs: White powder on leaves, worst in June gloom.
+    action: Remove the worst leaves, improve airflow; a potassium bicarbonate spray helps.
+  - name: Tomato russet mite
+    signs: Lower stems go bronze and smooth, leaves dry from the bottom up, in hot weather.
+    action: Check with a hand lens; sulfur dust treats it. Pull badly hit plants.
+  - name: Hornworms
+    signs: Stripped leaves and dark droppings.
+    action: Hunt at dusk and hand-pick.
+  - name: Blossom-end rot
+    signs: Leathery black patch at the bottom of fruit.
+    action: Water more evenly; usually the soil was swinging between dry and wet.

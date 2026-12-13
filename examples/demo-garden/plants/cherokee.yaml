@@ -1,0 +1,13 @@
+id: cherokee
+name: Cherokee Purple
+crop: tomato
+variety: Cherokee Purple
+area: bed
+cells: [A3]
+planted: 2027-03-27
+status: ok
+summary: Slower than the others, flowering now.
+log:
+  - date: 2027-05-01
+    note: First flowers.
+    did: [tomato-tie]

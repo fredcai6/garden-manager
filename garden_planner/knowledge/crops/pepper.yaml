@@ -1,0 +1,37 @@
+id: pepper
+name: Pepper
+emoji: 🌶️
+kind: annual   # a perennial where it does not freeze; can be kept over winter
+height_ft: [1.5, 3]
+spacing_in: 18
+days_to_harvest: [60, 90]
+sow_indoors_weeks: 9
+companions: [basil, onion, lettuce, marigold]
+notes: >
+  Peppers want warm soil (65°F+) and sulk in cool coastal springs, so they
+  can go in a few weeks after tomatoes. In frost-free places a pepper can be
+  kept through winter: cut back hard in late winter and it starts the season
+  months ahead of a new plant.
+care:
+  - key: pepper-feed
+    title: "Feed {name}"
+    every_days: 28
+    minutes: 5
+    months: [4, 5, 6, 7, 8, 9]
+    why: Light, balanced feed; too much nitrogen means leaves and no peppers.
+  - key: pepper-harvest
+    title: "Pick ripe peppers on {name}"
+    every_days: 7
+    minutes: 5
+    months: [7, 8, 9, 10, 11]
+    why: Picking keeps it setting more.
+problems:
+  - name: Aphids
+    signs: Clusters on new growth and under leaves, sticky leaves.
+    action: Blast with water; check again in a few days.
+  - name: Sunscald
+    signs: Pale papery patch on the sunny side of fruit.
+    action: Leave leaf cover; interplant so fruit is shaded in heat waves.
+  - name: Cold stall
+    signs: Purplish or yellowing leaves, no growth in winter or early spring.
+    action: Normal below about 55°F nights; wait for warmth, do not overfeed.

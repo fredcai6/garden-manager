@@ -1,0 +1,13 @@
+id: pansy
+name: Pansy
+emoji: 🌸
+kind: flower
+height_ft: [0.3, 0.6]
+notes: A cool-season flower; at its best from fall to spring and fades in summer heat.
+care:
+  - key: pansy-deadhead
+    title: "Deadhead {name}"
+    every_days: 14
+    minutes: 3
+    months: [11, 12, 1, 2, 3, 4]
+    why: Keeps it flowering.

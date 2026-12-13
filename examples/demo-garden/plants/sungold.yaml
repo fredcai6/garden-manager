@@ -1,0 +1,17 @@
+id: sungold
+name: Sun Gold
+crop: tomato
+variety: Sun Gold (cherry)
+area: bed
+cells: [A1]
+planted: 2027-03-20
+status: thriving
+summary: Head-high already and setting trusses of fruit. The first ones are colouring up.
+log:
+  - date: 2027-03-20
+    note: Planted deep from a 4-inch start.
+    did: [plant-2027-summer-tomato-a1]
+  - date: 2027-05-10
+    note: First fruit colouring. Tied up and pinched suckers.
+    did: [tomato-tie]
+    status: thriving

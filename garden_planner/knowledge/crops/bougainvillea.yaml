@@ -1,0 +1,15 @@
+id: bougainvillea
+name: Bougainvillea
+emoji: 💮
+kind: shrub
+height_ft: [3, 15]
+notes: >
+  Blooms best when slightly dry and a bit root-bound. Yellow leaves and drop in
+  cool weather or after overwatering is common. Hates having its roots disturbed.
+care:
+  - key: bougainvillea-trim
+    title: "Shape {name}"
+    every_days: 60
+    minutes: 10
+    months: [3, 4, 5, 6, 7, 8, 9]
+    why: Flowers on new growth; a light trim after each bloom flush.

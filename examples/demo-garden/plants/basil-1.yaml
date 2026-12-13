@@ -1,0 +1,12 @@
+id: basil-1
+name: Genovese basil
+crop: basil
+area: bed
+cells: [B2, C2]
+planted: 2027-04-20
+status: thriving
+summary: Bushy; pinched for the first pesto.
+log:
+  - date: 2027-05-08
+    note: First harvest.
+    did: [basil-pinch]

@@ -1,0 +1,26 @@
+id: early-girl
+name: Early Girl
+crop: tomato
+variety: Early Girl
+area: bed
+cells: [D2]
+planted: 2027-03-20
+status: watch
+summary: Growing well but brown ringed spots on two of the lowest leaves.
+issues:
+  - id: early-girl-spots
+    title: Brown ringed spots on lower leaves
+    opened: 2027-05-10
+    next_check: 2027-05-14
+    suspects:
+      - Early blight (rings like a target, starts low)
+      - Soil splash after the hose watering on May 8
+    actions:
+      - Pull the spotted leaves and bin them (not compost)
+      - Strip any leaves touching the soil
+      - Check again in a week; if it climbs, try a copper spray
+log:
+  - date: 2027-05-10
+    note: Two lower leaves with brown ringed spots. Pulled them.
+    status: watch
+    did: [tomato-tie]

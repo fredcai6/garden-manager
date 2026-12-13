@@ -1,0 +1,21 @@
+id: shishito
+name: Shishito
+crop: pepper
+variety: Shishito
+area: bed
+cells: [D7]
+planted: 2027-04-20
+status: struggling
+summary: Leaves pale and curled, and aphids on the new growth.
+issues:
+  - id: shishito-aphids
+    title: Aphids on new growth
+    opened: 2027-05-12
+    next_check: 2027-05-16
+    actions:
+      - Blast them off with the hose
+      - Check underneath the leaves again in three days
+log:
+  - date: 2027-05-12
+    note: Aphid clusters on the tips. Hosed them off.
+    status: struggling

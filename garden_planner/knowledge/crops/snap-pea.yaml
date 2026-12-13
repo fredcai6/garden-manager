@@ -1,0 +1,22 @@
+id: snap-pea
+name: Snap pea
+emoji: 🫛
+kind: annual
+height_ft: [2, 6]
+spacing_in: 3
+days_to_harvest: [60, 70]
+companions: [lettuce, radish]
+notes: >
+  Cool-season climber. Sow along a fence or trellis in fall and winter; done
+  by late spring, just as the tomato space is needed. Adds nitrogen to the soil.
+care:
+  - key: pea-pick
+    title: "Pick {name}"
+    every_days: 4
+    minutes: 5
+    months: [1, 2, 3, 4, 5]
+    why: Picked pods keep it producing.
+problems:
+  - name: Powdery mildew
+    signs: White powder on leaves late in the season.
+    action: Expected near the end; pull the vines when it takes over.

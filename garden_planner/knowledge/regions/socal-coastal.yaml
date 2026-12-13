@@ -1,0 +1,97 @@
+id: socal-coastal
+name: Coastal Southern California
+summary: >
+  USDA zone 10b / Sunset zone 24. Frost is very rare, so there are two seasons:
+  cool (Oct–Mar: greens, peas, roots) and warm (Mar–Oct: tomatoes, peppers,
+  basil). Summers near the coast are mild and grey early on, then warm and dry
+  late. Almost all rain falls Nov–Mar.
+
+# Approximate monthly normals for the Long Beach area. Planning only.
+climate:
+  - {month: 1, high: 68, low: 46, rain_in: 3.0}
+  - {month: 2, high: 68, low: 48, rain_in: 3.4}
+  - {month: 3, high: 70, low: 51, rain_in: 2.0}
+  - {month: 4, high: 73, low: 54, rain_in: 0.7}
+  - {month: 5, high: 75, low: 58, rain_in: 0.2}
+  - {month: 6, high: 79, low: 62, rain_in: 0.1}
+  - {month: 7, high: 84, low: 66, rain_in: 0.0}
+  - {month: 8, high: 85, low: 67, rain_in: 0.0}
+  - {month: 9, high: 84, low: 65, rain_in: 0.2}
+  - {month: 10, high: 79, low: 59, rain_in: 0.6}
+  - {month: 11, high: 73, low: 51, rain_in: 1.0}
+  - {month: 12, high: 67, low: 45, rain_in: 2.0}
+
+notes:
+  - "May Gray and June Gloom: weeks of morning overcast slow ripening and bring powdery mildew. Pick varieties that ripen in cool weather (cherries, early types); the big beefsteaks shine in the Aug–Oct heat."
+  - "The best tomato weather is often September and October. A second, later planting in June or July can pay off."
+  - "Santa Ana winds (mostly Oct–Feb) bring hot, very dry gusts. Water pots the day before and stake well."
+  - "A mile or two from the water runs a few degrees cooler in summer and milder in winter than inland or the airport normals."
+  - "Soil, not air, sets planting time for warm crops: tomatoes from about 60°F soil (mid-March on), peppers and basil from about 65°F (April on)."
+
+outlook_links:
+  - name: NWS Los Angeles forecast discussion
+    url: https://forecast.weather.gov/product.php?site=LOX&issuedby=LOX&product=AFD
+    note: what the forecasters are thinking this week
+  - name: NOAA 8–14 day outlook
+    url: https://www.cpc.ncep.noaa.gov/products/predictions/814day/
+  - name: NOAA monthly and seasonal outlooks
+    url: https://www.cpc.ncep.noaa.gov/products/predictions/long_range/
+
+chores:
+  - key: drip-winter
+    title: Turn the drip timer down for winter
+    months: [11, 12, 1]
+    minutes: 10
+    priority: 1
+    why: Cool weather and rain mean pots need maybe a third of summer water. Soggy winter roots are the top cause of yellow citrus.
+  - key: rose-prune
+    title: Prune the roses and strip old leaves
+    months: [1, 2]
+    minutes: 60
+    applies_to: [rose]
+    why: Mid-January to mid-February is the window here. Clearing old leaves breaks the rust and mildew cycle.
+  - key: choose-varieties
+    title: Pick tomato and pepper varieties and decide seed or starts
+    months: [12, 1]
+    minutes: 30
+    applies_to: [tomato, pepper]
+    why: Peppers from seed need starting by late January; good starts sell out at nurseries in March.
+  - key: bed-prep
+    title: Feed the bed for spring (compost, top up soil, check drip)
+    months: [1, 2, 3]
+    minutes: 90
+    applies_to: [bed]
+    why: 2–3 inches of compost forked in a few weeks before planting; fix leaky or clogged emitters while the bed is empty.
+  - key: dormant-cleanup
+    title: Clear fallen leaves and spent plants
+    months: [12, 1]
+    minutes: 30
+    why: Removes the overwintering spots for rust, mildew and snails.
+  - key: mulch-refresh
+    title: Top up mulch before summer
+    months: [4, 5]
+    minutes: 30
+    why: Two to three inches keeps soil moisture even and cuts watering.
+  - key: drip-summer
+    title: Turn the drip timer up for summer
+    months: [5, 6]
+    minutes: 10
+    why: Pots and tomatoes in fruit need much more water in warm months.
+  - key: gloom-check
+    title: Look for powdery mildew and russet mites on tomatoes
+    months: [6, 7]
+    minutes: 15
+    applies_to: [tomato]
+    why: June Gloom brings mildew; the first hot spell brings russet mites.
+  - key: fall-plan
+    title: Plan the fall bed (peas, greens, garlic)
+    months: [8, 9]
+    minutes: 30
+    applies_to: [bed]
+    why: Cool-season crops go in Sept–Nov as the tomatoes finish.
+  - key: summer-wrapup
+    title: Pull spent tomatoes; decide which peppers to keep over winter
+    months: [10, 11]
+    minutes: 45
+    applies_to: [tomato, pepper]
+    why: Healthy peppers kept through winter start next season months ahead.

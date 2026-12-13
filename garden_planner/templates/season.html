@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "macros.html" import grid %}
+{% block title %}Season · {{ g.name }}{% endblock %}
+{% block body %}
+
+{% for plan, rows in plans %}
+<section class="card sunny">
+  <h2>🗺️ {{ plan.name }} <span class="pill plan-{{ plan.status }}">{{ plan.status }}</span></h2>
+  <p class="sub">{% if plan.starts %}{{ plan.starts | short }}{% endif %}{% if plan.ends %} – {{ plan.ends | short }}{% endif %}</p>
+  <div class="area-grid">
+    {% if rows %}{{ grid(g.area(plan.area), rows, root) }}{% endif %}
+    <div class="area-side">
+      {% if plan.notes %}<div class="prose">{{ plan.notes }}</div>{% endif %}
+      <table class="plantings">
+        <tr><th></th><th>What</th><th>Where</th><th>How</th><th>Goes in</th></tr>
+        {% for pp in plan.plantings %}{% set c = g.crop(pp.crop) %}
+        <tr><td>{{ c.emoji }}</td><td>{{ pp.variety or c.name }}{% if pp.variety %} <small>{{ c.name }}</small>{% endif %}{% if pp.notes %}<div class="note">{{ pp.notes }}</div>{% endif %}</td>
+          <td>{{ pp.cells | join(', ') }}</td><td>{{ {'start': 'nursery start', 'seed': 'seed indoors', 'direct': 'sow in bed'}[pp.source] or pp.source }}</td>
+          <td>{{ pp.transplant | short if pp.transplant else '?' }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="card"><p class="calm">No season plans yet. Add one under <code>plans/</code>.</p></section>
+{% endfor %}
+
+{% if steps %}
+<section class="card minty">
+  <h2>🧭 Dated steps</h2>
+  <ol class="timeline">
+    {% for s in steps %}
+    <li class="{{ 'past' if s.date < today }}"><span class="tdate">{{ s.date | short }}</span> <span class="tem">{{ s.emoji }}</span> {{ s.text }} <small>{{ s.plan }}</small></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="card rosy">
+  <h2>📅 The year in {{ g.region.name }}</h2>
+  {% if g.region.summary %}<p class="sub">{{ g.region.summary }}</p>{% endif %}
+  <div class="months">
+    {% for m in range(1, 13) %}{% set clim = g.region.climate[m - 1] if g.region.climate | length >= m else None %}
+    <div class="month{% if m == today.month %} now{% endif %}">
+      <h3>{{ month_names[m] }}</h3>
+      {% if clim %}<div class="clim">☀️ {{ clim.high }}° · 🌙 {{ clim.low }}° · 💧 {{ clim.rain_in }}″</div>{% endif %}
+      <ul>{% for c in chores_by_month[m] %}<li>{{ c.title }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% if g.region.climate %}<p class="sub">Averages are approximate long-term normals, for planning only.</p>{% endif %}
+  {% if g.region.notes %}<h3>Local quirks</h3><ul class="qs">{% for n in g.region.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  {% if g.region.outlook_links %}<h3>Longer-range outlooks</h3><ul class="qs">{% for l in g.region.outlook_links %}<li><a href="{{ l.url }}">{{ l.name }}</a>{% if l.note %} · {{ l.note }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endblock %}

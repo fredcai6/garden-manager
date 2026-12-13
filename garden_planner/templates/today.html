@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import task_card, weather_strip %}
+{% block title %}Today · {{ g.name }}{% endblock %}
+{% block body %}
+
+<section class="hero">
+  <h2 class="hero-h">⏱️ How much time have you got?</h2>
+  {% set today_wx = forecast.window(today, 1) %}
+  {% if today_wx %}{% set d = today_wx[0] %}
+  <p class="sub">Today: {{ d.emoji }} {{ d.label }}, {{ '%.0f' % d.high }}°/{{ '%.0f' % d.low }}°F{% if d.rain_chance >= 60 %}. Rain likely, so start with the planning jobs.{% endif %}</p>
+  {% endif %}
+</section>
+
+<div class="sessions">
+{% for s in sessions %}
+<section class="card session sess-{{ loop.index }}">
+  <h2>{{ ['☕', '🧤', '🌞'][loop.index0] }} {{ s.name }}</h2>
+  <p class="sub">{{ s.blurb }} {{ s.used }} of {{ s.minutes }} minutes planned.</p>
+  {% if s.tasks %}<ul class="tasks">{% for t in s.tasks %}{{ task_card(t, today, g, root) }}{% endfor %}</ul>
+  {% else %}<p class="calm">Nothing that needs doing. 🌼</p>{% endif %}
+</section>
+{% endfor %}
+</div>
+
+<section class="card">
+  <h2>📋 Everything on the list ({{ tasks | length }})</h2>
+  <p class="sub">Most urgent first. When you do one, log it with its key in <code>did:</code> and it drops off.</p>
+  <ul class="tasks">{% for t in tasks %}{{ task_card(t, today, g, root) }}{% endfor %}</ul>
+</section>
+
+{% if forecast.days %}
+<section class="card">
+  <h2>🌦️ The next two weeks</h2>
+  {{ weather_strip(forecast.window(today, 16)) }}
+</section>
+{% endif %}
+{% endblock %}

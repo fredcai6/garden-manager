@@ -1,0 +1,21 @@
+id: 2027-summer
+name: Summer 2027
+area: bed
+status: active
+starts: 2027-03-01
+ends: 2027-10-31
+notes: >
+  Tall tomatoes along the north end so they do not shade the rest. Peppers at
+  the south end. Basil, lettuce and marigolds fill the middle columns and get
+  eaten or pulled before the big plants close in.
+plantings:
+  - {crop: tomato, variety: Sun Gold, cells: [A1], source: start, transplant: 2027-03-20}
+  - {crop: tomato, variety: Early Girl, cells: [D2], source: start, transplant: 2027-03-20}
+  - {crop: tomato, variety: Cherokee Purple, cells: [A3], source: start, transplant: 2027-03-27}
+  - {crop: tomato, variety: San Marzano, cells: [D4], source: start, transplant: 2027-05-25, notes: "Goes in where the peas were."}
+  - {crop: pepper, variety: Early Jalapeño, cells: [A6], source: start, transplant: 2027-04-20}
+  - {crop: pepper, variety: Shishito, cells: [D7], source: start, transplant: 2027-04-20}
+  - {crop: basil, cells: [B2, C2], source: start, transplant: 2027-04-20}
+  - {crop: basil, cells: [B4, C4], source: seed, transplant: 2027-06-01}
+  - {crop: lettuce, cells: [B5, C5, B6, C6], source: direct, transplant: 2027-03-01, remove: 2027-06-05}
+  - {crop: marigold, cells: [B8, C8], source: start, transplant: 2027-04-20}

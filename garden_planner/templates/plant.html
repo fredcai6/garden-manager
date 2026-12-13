@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "macros.html" import pill, task_card %}
+{% block title %}{{ p.name }} · {{ g.name }}{% endblock %}
+{% block body %}
+
+<section class="card plant-head s-{{ p.status }}">
+  <div class="phead">
+    <div class="pemoji">{{ crop.emoji }}</div>
+    <div>
+      <h2>{{ p.name }}</h2>
+      <p class="sub">{{ crop.name }}{% if p.variety %} · {{ p.variety }}{% endif %} · {{ (g.area(p.area).name) if g.area(p.area) else p.area }}{% if p.cells %} · {{ p.cells | join(', ') }}{% endif %}{% if p.planted %} · planted {{ p.planted }}{% endif %}</p>
+      {{ pill(p.status, statuses) }} <span class="sub">last seen {{ p.last_seen | ago }}</span>
+    </div>
+  </div>
+  {% if p.summary %}<p class="prose">{{ p.summary }}</p>{% endif %}
+  {% if p.position_note %}<p class="sub">📍 {{ p.position_note }}</p>{% endif %}
+</section>
+
+<div class="cols">
+{% if p.issues %}
+<section class="card rosy">
+  <h2>🩺 Issues</h2>
+  {% for i in p.issues | sort(attribute='status', reverse=True) %}
+  <div class="issue {{ i.status }}">
+    <h3>{{ '🔴' if i.status == 'open' else '✅' }} {{ i.title }}</h3>
+    <p class="sub">opened {{ i.opened | short }}{% if i.next_check and i.status == 'open' %} · next check {{ i.next_check | short }}{% endif %}{% if i.closed %} · resolved {{ i.closed | short }}{% endif %}</p>
+    {% if i.notes %}<p>{{ i.notes }}</p>{% endif %}
+    {% if i.suspects %}<p><b>Likely causes:</b></p><ul>{% for s in i.suspects %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    {% if i.actions %}<p><b>Plan:</b></p><ol>{% for a in i.actions %}<li>{{ a }}</li>{% endfor %}</ol>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="card sunny">
+  <h2>🧤 To do</h2>
+  {% if plant_tasks %}<ul class="tasks">{% for t in plant_tasks %}{{ task_card(t, today, g, root) }}{% endfor %}</ul>
+  {% else %}<p class="calm">Nothing due for this one. 🌼</p>{% endif %}
+</section>
+</div>
+
+<section class="card">
+  <h2>📸 Timeline</h2>
+  <ol class="log">
+  {% for e in p.log | sort(attribute='date', reverse=True) %}
+    <li>
+      <div class="ldate">{{ e.date | nice }}</div>
+      <div class="lbody">
+        {% if e.status %}{{ pill(e.status, statuses) }}{% endif %}
+        <p>{{ e.note }}</p>
+        {% if e.did %}<div class="did">{% for k in e.did %}<span>✅ {{ k }}</span>{% endfor %}</div>{% endif %}
+        {% if e.photos %}<div class="lphotos">{% for ph in e.photos %}{% if photos.get(ph) %}<a href="{{ root }}{{ photos[ph].full }}"><img src="{{ root }}{{ photos[ph].thumb }}" alt="" loading="lazy"></a>{% endif %}{% endfor %}</div>{% endif %}
+      </div>
+    </li>
+  {% else %}<p class="calm">No log entries yet.</p>
+  {% endfor %}
+  </ol>
+</section>
+
+<section class="card minty">
+  <h2>📚 About {{ crop.name | lower }}</h2>
+  <div class="facts">
+    {% if crop.height_ft %}<span>📏 {{ crop.height_ft | join('–') }} ft tall</span>{% endif %}
+    {% if crop.spacing_in %}<span>↔️ {{ crop.spacing_in }}″ apart</span>{% endif %}
+    {% if crop.days_to_harvest %}<span>🧺 {{ crop.days_to_harvest | join('–') }} days to harvest</span>{% endif %}
+    {% if crop.companions %}<span>🤝 likes {{ crop.companions | join(', ') }}</span>{% endif %}
+  </div>
+  {% if crop.notes %}<p class="prose">{{ crop.notes }}</p>{% endif %}
+  {% if crop.problems %}
+  <h3>Common problems</h3>
+  <dl class="problems">{% for pr in crop.problems %}<dt>{{ pr.name }}</dt><dd><b>Signs:</b> {{ pr.signs }} <b>Do:</b> {{ pr.action }}</dd>{% endfor %}</dl>
+  {% endif %}
+</section>
+{% endblock %}

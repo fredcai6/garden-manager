@@ -1,0 +1,33 @@
+id: rose
+name: Rose
+emoji: 🌹
+kind: shrub
+height_ft: [3, 7]
+notes: >
+  In mild winters roses never fully go dormant. Prune in mid-January to
+  mid-February: take out dead and crossing canes, cut the rest back by about a
+  third to an outward-facing bud, and strip the old leaves to break the disease
+  cycle. Feed after pruning when new growth starts.
+care:
+  - key: rose-deadhead
+    title: "Deadhead {name}"
+    every_days: 14
+    minutes: 10
+    months: [4, 5, 6, 7, 8, 9, 10, 11]
+    why: Cut spent flowers back to a five-leaflet leaf to keep blooms coming.
+  - key: rose-feed
+    title: "Feed {name}"
+    every_days: 42
+    minutes: 5
+    months: [3, 4, 5, 6, 7, 8, 9]
+    why: Rose food after each bloom flush.
+problems:
+  - name: Rust
+    signs: Orange pustules under leaves, common on the coast.
+    action: Pick off and bin affected leaves; strip all old leaves at winter pruning.
+  - name: Powdery mildew
+    signs: White powder on new growth in damp, mild weather.
+    action: Better airflow; morning watering at the base only.
+  - name: Aphids
+    signs: Clusters on buds.
+    action: Blast with water.

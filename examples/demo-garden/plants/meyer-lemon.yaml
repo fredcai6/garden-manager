@@ -1,0 +1,14 @@
+id: meyer-lemon
+name: Meyer lemon
+crop: citrus
+variety: Improved Meyer
+area: patio
+planted: 2024
+status: ok
+summary: New flush of glossy leaves and a lot of blossom.
+log:
+  - date: 2027-04-01
+    note: Fed with citrus food.
+    did: [citrus-feed]
+  - date: 2027-05-02
+    note: Smells amazing, covered in flowers.

@@ -1,0 +1,68 @@
+{% macro pill(status, statuses) -%}
+<span class="pill s-{{ status }}">{{ statuses[status][0] }} {{ statuses[status][1] }}</span>
+{%- endmacro %}
+
+{% macro grid(area, rows, root) -%}
+<div class="bedwrap">
+  {% if area.top_label %}<div class="compass">{{ area.top_label }}</div>{% endif %}
+  <div class="bed" style="grid-template-columns: repeat({{ area.cols }}, 1fr);">
+    {% for row in rows %}{% for cell in row %}
+      {% if cell.plant %}
+      <a class="cell filled s-{{ cell.status }}" href="{{ root }}plants/{{ cell.plant.id }}.html" title="{{ cell.name }} ({{ cell.label }})">
+        <span class="em">{{ cell.emoji }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
+      </a>
+      {% elif cell.emoji %}
+      <div class="cell filled s-{{ cell.status }}" title="{{ cell.name }} ({{ cell.label }})">
+        <span class="em">{{ cell.emoji }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
+      </div>
+      {% else %}
+      <div class="cell empty"><span class="lb">{{ cell.label }}</span></div>
+      {% endif %}
+    {% endfor %}{% endfor %}
+  </div>
+  {% if area.bottom_label %}<div class="compass">{{ area.bottom_label }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro task_card(t, today, g, root) -%}
+<li class="task k-{{ t.kind }} p{{ t.priority }}">
+  <span class="temoji">{{ t.emoji }}</span>
+  <div class="tbody">
+    <div class="ttitle">{{ t.title }}</div>
+    <div class="twhy">{{ t.why }}</div>
+    <div class="tmeta">
+      <span>⏲ {{ t.minutes }} min</span>
+      {% if t.due %}<span>{{ t.when(today) }}</span>{% endif %}
+      {% for pid in t.plant_ids[:4] %}{% set pl = g.plant(pid) %}{% if pl %}<a href="{{ root }}plants/{{ pid }}.html">{{ g.crop(pl.crop).emoji }} {{ pl.name }}</a>{% endif %}{% endfor %}
+      <code title="add this to a log entry's did: list when done">{{ t.key }}</code>
+    </div>
+  </div>
+</li>
+{%- endmacro %}
+
+{% macro weather_strip(days) -%}
+<div class="wx">
+  {% for d in days %}
+  <div class="wday{% if d.rain_in >= 0.1 %} wet{% endif %}{% if d.high >= 88 %} hot{% endif %}{% if d.low <= 38 %} cold{% endif %}">
+    <div class="wd">{{ d.date.strftime('%a') }}<small>{{ d.date.strftime('%b') }} {{ d.date.day }}</small></div>
+    <div class="we" title="{{ d.label }}">{{ d.emoji }}</div>
+    <div class="wt"><b>{{ '%.0f' % d.high }}°</b> / {{ '%.0f' % d.low }}°</div>
+    <div class="wr">{% if d.rain_in >= 0.01 %}💧 {{ '%.2f' % d.rain_in }}″{% else %}{{ d.rain_chance }}%{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro plant_tile(p, g, statuses, photos, root) -%}
+<a class="tile s-{{ p.status }}" href="{{ root }}plants/{{ p.id }}.html">
+  {% set last = p.photos[-1] if p.photos else None %}
+  {% if last and photos.get(last[1]) %}<img src="{{ root }}{{ photos[last[1]].thumb }}" alt="{{ p.name }}" loading="lazy">
+  {% else %}<div class="noimg">{{ g.crop(p.crop).emoji }}</div>{% endif %}
+  <div class="tile-body">
+    <div class="tile-name">{{ g.crop(p.crop).emoji }} {{ p.name }}</div>
+    {{ pill(p.status, statuses) }}
+    <div class="tile-sum">{{ p.summary | truncate(110) }}</div>
+    <div class="tile-meta">seen {{ p.last_seen | ago }}</div>
+  </div>
+</a>
+{%- endmacro %}

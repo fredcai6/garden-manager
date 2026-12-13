@@ -1,0 +1,10 @@
+id: radish
+name: Radish
+emoji: 🔴
+kind: annual
+height_ft: [0.3, 0.5]
+spacing_in: 3
+days_to_harvest: [25, 35]
+companions: [lettuce, tomato]
+notes: The fastest crop there is. Sow a pinch in any bare cell; pull in a month.
+care: []

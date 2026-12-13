@@ -1,0 +1,12 @@
+id: jalapeno
+name: Jalapeño
+crop: pepper
+variety: Early Jalapeño
+area: bed
+cells: [A6]
+planted: 2027-04-20
+status: ok
+summary: Settling in; a few new leaves since planting.
+log:
+  - date: 2027-04-20
+    note: Planted from a 4-inch start.

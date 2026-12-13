@@ -1,0 +1,32 @@
+id: kumquat
+name: Kumquat
+emoji: 🟠
+kind: tree
+height_ft: [3, 8]
+notes: >
+  The hardiest and slowest citrus; goes quiet in cool weather and fruits in
+  winter. Same needs as other citrus: feed in the warm months, keep the pot on
+  the dry side in winter.
+care:
+  - key: citrus-feed
+    title: "Feed {name}"
+    every_days: 42
+    minutes: 5
+    months: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+    why: Citrus food with micronutrients, roughly every six weeks Feb–Oct.
+  - key: citrus-soil-check
+    title: "Finger-test the soil in {name}'s pot"
+    every_days: 14
+    minutes: 2
+    months: [11, 12, 1, 2, 3]
+    why: In winter, only water when the top two inches are dry.
+problems:
+  - name: Nitrogen shortage
+    signs: Older leaves go evenly pale yellow first, whole plant pale.
+    action: Feed with citrus food once soil warms (Feb onward).
+  - name: Iron or manganese shortage
+    signs: Newest leaves yellow with green veins.
+    action: Chelated iron or micronutrient spray; check the soil is not staying soggy.
+  - name: Overwatering / cold roots
+    signs: General yellowing and leaf drop in winter, soil stays damp for days.
+    action: Water less, make sure the pot drains, raise it on feet.

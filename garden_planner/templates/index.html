@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "macros.html" import pill, grid, task_card, weather_strip, plant_tile %}
+{% block body %}
+
+<section class="hero">
+  <div class="counts">
+    {% for s, n in counts.items() if n %}
+    <div class="count s-{{ s }}"><span class="big">{{ n }}</span><span>{{ statuses[s][0] }} {{ statuses[s][1] }}</span></div>
+    {% endfor %}
+  </div>
+  {% if week %}{{ weather_strip(week) }}{% endif %}
+  {% if forecast.error %}<p class="warn">⚠️ {{ forecast.error }}</p>{% elif forecast.stale %}<p class="warn">⚠️ The forecast is more than a day old.</p>{% endif %}
+</section>
+
+<div class="cols">
+<section class="card sunny">
+  <h2>✨ Up next</h2>
+  {% set s = sessions[1] %}
+  <p class="sub">{{ s.name }} ({{ s.used }} of {{ s.minutes }} min) · <a href="today.html">more plans →</a></p>
+  {% if s.tasks %}<ul class="tasks">{% for t in s.tasks %}{{ task_card(t, today, g, root) }}{% endfor %}</ul>
+  {% else %}<p class="calm">Nothing pressing this week. Go smell the roses. 🌹</p>{% endif %}
+</section>
+
+<section class="card rosy">
+  <h2>💛 Needs some love</h2>
+  {% if attention %}
+  <ul class="attn">
+    {% for p in attention %}
+    <li>
+      <a href="plants/{{ p.id }}.html" class="attn-name">{{ g.crop(p.crop).emoji }} {{ p.name }}</a> {{ pill(p.status, statuses) }}
+      <div class="attn-sum">{{ p.summary }}</div>
+      {% for i in p.open_issues %}<div class="issue-line">🩺 {{ i.title }}{% if i.next_check %} · check {{ i.next_check | short }}{% endif %}</div>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="calm">Everyone's happy. 🌈</p>{% endif %}
+</section>
+</div>
+
+{% for area in g.areas %}
+<section class="card area">
+  <h2>{% if area.kind == 'bed' %}🟫{% elif area.kind == 'pots' %}🪴{% else %}🌳{% endif %} {{ area.name }}
+    {% if area.size_ft %}<small>{{ area.size_ft | join(' × ') }} ft</small>{% endif %}</h2>
+  {% if area.notes %}<p class="sub">{{ area.notes }}</p>{% endif %}
+  {% set here = g.plants_in(area.id) %}
+  {% if area.has_grid %}
+    <div class="area-grid">
+      {{ grid(area, grids[area.id], root) }}
+      <div class="area-side">
+        {% for p in here if p.status != 'done' %}
+          {{ plant_tile(p, g, statuses, photos, root) }}
+        {% else %}<p class="calm">Nothing planted. A blank canvas! See the <a href="season.html">season plan</a>.</p>{% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="tiles">{% for p in here if p.status != 'done' %}{{ plant_tile(p, g, statuses, photos, root) }}{% endfor %}</div>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if g.questions %}
+<section class="card minty">
+  <h2>❓ Open questions</h2>
+  <ul class="qs">{% for q in g.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+
+
+{% endblock %}

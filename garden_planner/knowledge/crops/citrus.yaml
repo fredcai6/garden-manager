@@ -1,0 +1,39 @@
+id: citrus
+name: Citrus
+emoji: 🍋
+kind: tree
+height_ft: [4, 8]
+notes: >
+  Potted citrus is hungry and hates wet feet. Feed through the warm months
+  with a citrus food that includes iron, zinc and magnesium. In winter, roots in
+  cold wet soil take up almost nothing, so leaves often yellow until spring
+  warmth: cut back watering rather than adding fertilizer.
+care:
+  - key: citrus-feed
+    title: "Feed {name}"
+    every_days: 42
+    minutes: 5
+    months: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+    why: Citrus food with micronutrients, roughly every six weeks Feb–Oct.
+  - key: citrus-soil-check
+    title: "Finger-test the soil in {name}'s pot"
+    every_days: 14
+    minutes: 2
+    months: [11, 12, 1, 2, 3]
+    why: In winter, only water when the top two inches are dry.
+problems:
+  - name: Nitrogen shortage
+    signs: Older leaves go evenly pale yellow first, whole plant pale.
+    action: Feed with citrus food once soil warms (Feb onward).
+  - name: Iron or manganese shortage
+    signs: Newest leaves yellow with green veins.
+    action: Chelated iron or micronutrient spray; check the soil is not staying soggy.
+  - name: Magnesium shortage
+    signs: Yellow wedge from the leaf tip and edges on older leaves, green triangle at the base.
+    action: Epsom salt, 1 tbsp per gallon, once or twice in the growing season.
+  - name: Overwatering / cold roots
+    signs: General yellowing and leaf drop in winter, soil stays damp for days.
+    action: Water less, make sure the pot drains, raise it on feet.
+  - name: Citrus leafminer
+    signs: Silvery wiggly trails and curled new leaves.
+    action: Cosmetic on older trees; ignore or pinch off the worst flushes.

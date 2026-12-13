@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ g.name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a href="{{ root }}index.html" class="logo">🍅🌶️🌿</a>
+    <div>
+      <h1><a href="{{ root }}index.html">{{ g.name }}</a></h1>
+      <p class="tagline">{{ today | nice }} · {{ g.location.name }}{% if g.tagline %} · {{ g.tagline }}{% endif %}</p>
+    </div>
+  </div>
+  <nav>
+    <a href="{{ root }}index.html" class="{{ 'on' if page == 'index.html' }}">🏡 Status</a>
+    <a href="{{ root }}today.html" class="{{ 'on' if page == 'today.html' }}">⏱️ Today</a>
+    <a href="{{ root }}season.html" class="{{ 'on' if page == 'season.html' }}">🗓️ Season</a>
+    <a href="{{ root }}log.html" class="{{ 'on' if page == 'log.html' }}">📓 Log</a>
+  </nav>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer>
+  Built {{ built_at }}{% if forecast.fetched_at %} · forecast from Open-Meteo, fetched {{ forecast.fetched_at.strftime('%b %d %H:%M UTC') }}{% endif %}
+  · <a href="https://github.com/fredcai6/garden-planner">garden-planner</a>
+</footer>
+</body>
+</html>

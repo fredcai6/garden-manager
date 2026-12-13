@@ -1,0 +1,14 @@
+id: climbing-rose
+name: Climbing rose
+crop: rose
+area: patio
+planted: 2022
+status: thriving
+summary: First big flush of the year.
+log:
+  - date: 2027-01-25
+    note: Winter prune, stripped all the old leaves.
+    did: [rose-prune]
+  - date: 2027-04-10
+    note: Fed after the first buds.
+    did: [rose-feed]

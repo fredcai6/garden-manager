@@ -1,0 +1,11 @@
+id: old-peas
+name: Winter snap peas
+crop: snap-pea
+area: bed
+cells: [A4, A5]
+planted: 2026-11-01
+status: done
+summary: Pulled at the start of May to make room for the pepper.
+log:
+  - date: 2027-05-02
+    note: Last picking, pulled the vines.

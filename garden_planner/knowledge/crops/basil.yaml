@@ -1,0 +1,21 @@
+id: basil
+name: Basil
+emoji: 🌿
+kind: annual
+height_ft: [1, 2]
+spacing_in: 10
+days_to_harvest: [30, 60]
+sow_indoors_weeks: 5
+companions: [tomato, pepper]
+notes: Tuck it between tomatoes and peppers. Pinch the tops often and it bushes out instead of flowering.
+care:
+  - key: basil-pinch
+    title: "Pinch and harvest {name}"
+    every_days: 7
+    minutes: 3
+    months: [5, 6, 7, 8, 9, 10]
+    why: Stops it flowering and going bitter.
+problems:
+  - name: Downy mildew
+    signs: Yellow leaves with grey fuzz underneath.
+    action: Pull the plant; try a resistant variety next time.

@@ -1,0 +1,11 @@
+id: marigolds
+name: French marigolds
+crop: marigold
+area: bed
+cells: [B8, C8]
+planted: 2027-04-20
+status: thriving
+summary: Flowering along the south edge.
+log:
+  - date: 2027-04-20
+    note: Planted a six-pack.

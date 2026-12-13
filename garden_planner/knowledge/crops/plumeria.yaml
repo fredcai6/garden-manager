@@ -1,0 +1,22 @@
+id: plumeria
+name: Plumeria
+emoji: 🌺
+kind: tree
+height_ft: [4, 10]
+notes: >
+  Drops its leaves in winter. Yellowing in late fall is normal. Keep it nearly
+  dry while bare; wet cold soil rots the roots. Starts again in spring.
+care:
+  - key: plumeria-feed
+    title: "Feed {name}"
+    every_days: 21
+    minutes: 5
+    months: [5, 6, 7, 8, 9]
+    why: High-phosphorus bloom food in summer.
+problems:
+  - name: Stem rot
+    signs: Soft, wrinkled or black stem tips in winter.
+    action: Cut back to firm wood; water less.
+  - name: Rust
+    signs: Orange powder under leaves in late summer.
+    action: Clean up fallen leaves; mostly cosmetic.
