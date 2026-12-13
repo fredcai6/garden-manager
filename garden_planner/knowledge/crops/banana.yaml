@@ -1,6 +1,7 @@
 id: banana
 name: Banana
 emoji: 🍌
+icon: {shape: pod, color: "#ffd84d", accent: "#c9a227"}
 kind: perennial
 height_ft: [5, 12]
 notes: >

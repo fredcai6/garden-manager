@@ -1,6 +1,7 @@
 id: plumeria
 name: Plumeria
 emoji: 🌺
+icon: {shape: flower, color: "#fff6e0", accent: "#ffd34d"}
 kind: tree
 height_ft: [4, 10]
 notes: >

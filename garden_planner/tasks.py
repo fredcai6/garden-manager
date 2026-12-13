@@ -41,7 +41,7 @@ class Task:
 
     @property
     def emoji(self) -> str:
-        return {"check": "🔍", "care": "🪴", "season": "📅", "plan": "🌱", "weather": "🌦️"}.get(self.kind, "✅")
+        return {"todo": "📌", "routine": "🧹", "check": "🔍", "care": "🪴", "season": "📅", "plan": "🌱", "weather": "🌦️"}.get(self.kind, "✅")
 
     def sort_key(self, today: dt.date) -> tuple:
         due = self.due or today + dt.timedelta(days=LOOKAHEAD_DAYS)
@@ -72,7 +72,8 @@ def issue_tasks(garden: Garden, today: dt.date) -> list[Task]:
     for p in garden.plants:
         for issue in p.open_issues:
             key = f"check-{issue.id}"
-            started = any(e.date >= issue.opened and key in e.did for e in p.log)
+            last_check = garden.last_did(key, p)
+            started = last_check is not None and last_check >= issue.opened
             # A fresh issue nobody has acted on yet is due now; after that, at next_check.
             due = (issue.next_check or today) if started else min(issue.next_check or today, today)
             if (due - today).days > LOOKAHEAD_DAYS:
@@ -125,7 +126,7 @@ def care_tasks(garden: Garden, today: dt.date) -> list[Task]:
         for c in _care_for(garden, p):
             if today.month not in c.months:
                 continue
-            last = p.last_did(c.key)
+            last = garden.last_did(c.key, p)
             # Never logged: count from when the plant was first logged, so a new
             # garden does not start with every job due at once.
             first_seen = min((e.date for e in p.log), default=None)
@@ -209,8 +210,8 @@ def chore_tasks(garden: Garden, today: dt.date) -> list[Task]:
         if plant_ids is None:
             continue
         start = _window_start(chore.months, today)
-        done = [p.last_did(chore.key) for p in garden.plants]
-        if any(d and d >= start for d in done):
+        done = garden.last_did(chore.key)
+        if done and done >= start:
             continue
         # due at the end of the window, so it reads as "sometime this month or next"
         due = _window_end(chore.months, today)
@@ -256,7 +257,7 @@ def plan_tasks(garden: Garden, today: dt.date) -> list[Task]:
                 if not -14 <= (due - today).days <= LOOKAHEAD_DAYS:
                     continue
                 key = f"{verb_key}-{plan.id}-{pp.crop}-{'-'.join(pp.cells).lower()}"
-                if any(p.last_did(key) for p in garden.plants):
+                if garden.last_did(key):
                     continue
                 out.append(Task(key=key, title=title, why=why, minutes=minutes, priority=2, kind="plan", due=due))
     return out
@@ -283,6 +284,31 @@ def weather_tasks(garden: Garden, forecast: Forecast, today: dt.date) -> list[Ta
     if windy:
         d = windy[0]
         out.append(Task("wind-secure", "Secure stakes, cages and the umbrella", f"Gusts to {d.gust_mph:.0f} mph on {d.date:%a %b %d}.", 10, 1, "weather", d.date))
+    return out
+
+
+def todo_tasks(garden: Garden, today: dt.date) -> list[Task]:
+    out = []
+    for t in garden.todos:
+        if garden.last_did(t.key):
+            continue
+        if t.not_before and t.not_before > today:
+            continue
+        out.append(Task(t.key, t.title, t.why, t.minutes, t.priority, "todo", t.due or today, list(t.plants)))
+    return out
+
+
+def routine_tasks(garden: Garden, today: dt.date) -> list[Task]:
+    out = []
+    for r in garden.routines:
+        if today.month not in r.months:
+            continue
+        last = garden.last_did(r.key)
+        due = last + dt.timedelta(days=r.every_days) if last else today
+        if (due - today).days > LOOKAHEAD_DAYS:
+            continue
+        last_text = f"Last done {last:%b} {last.day}." if last else "No record of this yet."
+        out.append(Task(r.key, r.title, f"{r.why} {last_text}".strip(), r.minutes, r.priority, "routine", due))
     return out
 
 
@@ -313,6 +339,8 @@ def all_tasks(garden: Garden, forecast: Forecast) -> list[Task]:
         + care_tasks(garden, today)
         + chore_tasks(garden, today)
         + plan_tasks(garden, today)
+        + todo_tasks(garden, today)
+        + routine_tasks(garden, today)
         + walkaround_task(garden, today)
     )
     return sorted(tasks, key=lambda t: t.sort_key(today))

@@ -1,6 +1,7 @@
 id: basil
 name: Basil
 emoji: 🌿
+icon: {shape: leaf, color: "#5cbf5f", accent: "#2f7d38"}
 kind: annual
 height_ft: [1, 2]
 spacing_in: 10

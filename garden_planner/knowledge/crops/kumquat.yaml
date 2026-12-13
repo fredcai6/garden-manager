@@ -1,6 +1,7 @@
 id: kumquat
 name: Kumquat
 emoji: 🟠
+icon: {shape: round, color: "#ff9a2e", accent: "#3f9d4a"}
 kind: tree
 height_ft: [3, 8]
 notes: >

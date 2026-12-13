@@ -28,6 +28,7 @@ def test_check_command_passes():
 
 def test_tasks_from_every_source():
     g = demo()
+    g.log = []  # the demo's garden log marks the May chores done; clear it to see them
     fc = weather.load(g, allow_fetch=False)
     ts = tasks.all_tasks(g, fc)
     kinds = {t.kind for t in ts}
@@ -84,3 +85,26 @@ def test_fresh_issue_is_due_now(tmp_path):
     ts = tasks.issue_tasks(g, g.today())
     t = next(t for t in ts if t.key == "check-shishito-aphids")
     assert t.due == g.today() and t.title.startswith("Start on")
+
+
+def test_garden_log_todos_and_routines():
+    g = demo()
+    ts = tasks.all_tasks(g, weather.load(g, allow_fetch=False))
+    keys = {t.key for t in ts}
+    assert "tomato-cages" in keys  # open todo
+    assert "repot-lemon" not in keys  # hidden until June 15
+    assert "drip-summer" not in keys  # done in log.yaml
+    assert "mulch-refresh" not in keys
+    weeding = [t for t in ts if t.key == "weeding"]
+    assert weeding and weeding[0].due == dt.date(2027, 5, 23)  # 21 days after May 2
+
+
+def test_faces_render_for_every_crop_and_status():
+    from garden_planner import faces
+    from garden_planner.model import STATUSES
+
+    g = demo()
+    for crop in g.crops.values():
+        for status in STATUSES:
+            svg = str(faces.icon(crop, status, 40))
+            assert svg.startswith("<svg") and "|" not in svg

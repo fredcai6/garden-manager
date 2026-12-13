@@ -1,0 +1,13 @@
+todo:
+  - key: tomato-cages
+    title: Put cages on the tomatoes before they flop
+    why: Sun Gold is already head-high.
+    minutes: 20
+    priority: 1
+    plants: [sungold, early-girl, cherokee]
+  - key: repot-lemon
+    title: Move the Meyer lemon to a bigger pot
+    why: Roots are circling out of the drain holes. Wait until it finishes flowering.
+    minutes: 45
+    not_before: 2027-06-15
+    plants: [meyer-lemon]

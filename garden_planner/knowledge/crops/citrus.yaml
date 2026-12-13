@@ -1,6 +1,7 @@
 id: citrus
 name: Citrus
 emoji: 🍋
+icon: {shape: round, color: "#b8dc4a", accent: "#3f9d4a"}
 kind: tree
 height_ft: [4, 8]
 notes: >

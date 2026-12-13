@@ -24,5 +24,11 @@ areas:
   - id: patio
     name: Patio pots
     kind: pots
+routines:
+  - key: weeding
+    title: Weed the bed and the pots
+    every_days: 21
+    minutes: 20
+    why: Little and often.
 questions:
   - "Is the second basil getting enough sun behind the Sun Gold?"

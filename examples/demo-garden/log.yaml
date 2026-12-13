@@ -1,0 +1,7 @@
+log:
+  - date: 2027-05-01
+    note: Turned the drip timer up to 10 minutes a day for summer.
+    did: [drip-summer]
+  - date: 2027-05-02
+    note: Weeded everything and topped up the mulch on the bed.
+    did: [weeding, mulch-refresh]

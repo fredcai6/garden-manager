@@ -3,9 +3,10 @@
 {% block body %}
 
 <section class="hero">
+  <p class="cheer">{{ cheer }}</p>
   <div class="counts">
     {% for s, n in counts.items() if n %}
-    <div class="count s-{{ s }}"><span class="big">{{ n }}</span><span>{{ statuses[s][0] }} {{ statuses[s][1] }}</span></div>
+    <div class="count s-{{ s }}">{{ sun(s, 34) }}<span class="big">{{ n }}</span><span>{{ statuses[s][1] }}</span></div>
     {% endfor %}
   </div>
   {% if week %}{{ weather_strip(week) }}{% endif %}
@@ -27,7 +28,7 @@
   <ul class="attn">
     {% for p in attention %}
     <li>
-      <a href="plants/{{ p.id }}.html" class="attn-name">{{ g.crop(p.crop).emoji }} {{ p.name }}</a> {{ pill(p.status, statuses) }}
+      <a href="plants/{{ p.id }}.html" class="attn-name">{{ icon(p.crop, p.status, 34) }} {{ p.name }}</a> {{ pill(p.status, statuses) }}
       <div class="attn-sum">{{ p.summary }}</div>
       {% for i in p.open_issues %}<div class="issue-line">🩺 {{ i.title }}{% if i.next_check %} · check {{ i.next_check | short }}{% endif %}</div>{% endfor %}
     </li>

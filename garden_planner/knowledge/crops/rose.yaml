@@ -1,6 +1,7 @@
 id: rose
 name: Rose
 emoji: 🌹
+icon: {shape: flower, color: "#ff8fb1", accent: "#ff5c8a"}
 kind: shrub
 height_ft: [3, 7]
 notes: >

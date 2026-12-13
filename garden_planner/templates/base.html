@@ -10,7 +10,7 @@
 <body>
 <header class="top">
   <div class="brand">
-    <a href="{{ root }}index.html" class="logo">🍅🌶️🌿</a>
+    <a href="{{ root }}index.html" class="logo">{{ sun(mood, 60) }}</a>
     <div>
       <h1><a href="{{ root }}index.html">{{ g.name }}</a></h1>
       <p class="tagline">{{ today | nice }} · {{ g.location.name }}{% if g.tagline %} · {{ g.tagline }}{% endif %}</p>

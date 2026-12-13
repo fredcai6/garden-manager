@@ -21,6 +21,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import faces
 from . import tasks as tasks_mod
 from . import weather as weather_mod
 from .model import CELL_RE, STATUSES, Area, Garden, Plant
@@ -138,10 +139,10 @@ def build(garden: Garden, out: Path, allow_fetch: bool = True) -> Path:
     sessions = tasks_mod.sessions(garden, all_tasks)
 
     photos: dict[str, dict] = {}
-    for p in garden.plants:
-        for _, rel in p.photos:
-            if (garden.root / rel).exists():
-                photos[rel] = _photo_out(garden, rel, out)
+    rels = [rel for p in garden.plants for _, rel in p.photos] + [rel for e in garden.log for rel in e.photos]
+    for rel in rels:
+        if (garden.root / rel).exists():
+            photos[rel] = _photo_out(garden, rel, out)
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
     env.filters["nice"] = lambda d: f"{d:%a %b} {d.day}" if d else ""
@@ -154,10 +155,24 @@ def build(garden: Garden, out: Path, allow_fetch: bool = True) -> Path:
         return "today" if n == 0 else "yesterday" if n == 1 else f"{n} days ago"
 
     env.filters["ago"] = days_ago
+    env.globals["icon"] = lambda crop_id, status, size=48, label="": faces.icon(garden.crop(crop_id), status, size, label)
+    env.globals["sun"] = faces.sun
     attention = [p for p in garden.plants if p.status in ("struggling", "watch") or p.open_issues]
     attention.sort(key=lambda p: (list(STATUSES).index(p.status) * -1, p.name))
     counts = {s: sum(1 for p in garden.plants if p.status == s) for s in STATUSES}
-    log = sorted(((e, p) for p in garden.plants for e in p.log), key=lambda x: x[0].date, reverse=True)
+    log = sorted(
+        [(e, p) for p in garden.plants for e in p.log] + [(e, None) for e in garden.log],
+        key=lambda x: x[0].date,
+        reverse=True,
+    )
+    worried = counts["struggling"] + counts["watch"]
+    mood = "thriving" if worried == 0 else "ok" if counts["struggling"] == 0 else "watch"
+    hugs = counts["struggling"]
+    cheer = (
+        "Everyone's happy today!" if worried == 0
+        else f"Mostly happy! {hugs} plant{'s' if hugs != 1 else ''} could use a hug." if hugs
+        else f"Doing nicely. {worried} to keep an eye on."
+    )
     month_names = list(calendar.month_name)
 
     ctx = dict(
@@ -169,6 +184,8 @@ def build(garden: Garden, out: Path, allow_fetch: bool = True) -> Path:
         tasks=all_tasks,
         sessions=sessions,
         attention=attention,
+        mood=mood,
+        cheer=cheer,
         counts=counts,
         photos=photos,
         log=log,

@@ -74,6 +74,7 @@ class Crop:
     care: list[CareItem] = field(default_factory=list)
     problems: list[dict[str, str]] = field(default_factory=list)
     notes: str = ""
+    icon: dict[str, str] = field(default_factory=dict)  # {shape, color, accent}; see faces.py
 
 
 @dataclass
@@ -141,6 +142,21 @@ class LogEntry:
     photos: list[str] = field(default_factory=list)
     did: list[str] = field(default_factory=list)
     status: str | None = None
+    plants: list[str] = field(default_factory=list)  # garden log only: which plants it was about
+
+
+@dataclass
+class Todo:
+    """A one-off job (repot the kumquat, fix the barrel drainage)."""
+
+    key: str
+    title: str
+    why: str = ""
+    minutes: int = 30
+    priority: int = 2
+    not_before: dt.date | None = None  # hidden until this date
+    due: dt.date | None = None
+    plants: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -215,6 +231,9 @@ class Garden:
     plans: list[Plan]
     crops: dict[str, Crop]
     questions: list[str]
+    log: list[LogEntry] = field(default_factory=list)  # garden-wide log (log.yaml)
+    todos: list[Todo] = field(default_factory=list)  # one-off jobs (todo.yaml)
+    routines: list[CareItem] = field(default_factory=list)  # garden-wide recurring jobs (weeding)
     freeze_today: dt.date | None = None
     weather_source: str = "open-meteo"  # open-meteo | file
     problems: list[str] = field(default_factory=list)  # validation messages
@@ -230,6 +249,18 @@ class Garden:
 
     def plants_in(self, area_id: str) -> list[Plant]:
         return [p for p in self.plants if p.area == area_id]
+
+    def last_did(self, key: str, plant: Plant | None = None) -> dt.date | None:
+        """When `key` was last logged as done: in a plant's log or in the garden log.
+        With `plant`, garden-log entries count only if they name that plant or no plant."""
+        dates = []
+        for p in [plant] if plant else self.plants:
+            if (d := p.last_did(key)) is not None:
+                dates.append(d)
+        for e in self.log:
+            if key in e.did and (plant is None or not e.plants or plant.id in e.plants):
+                dates.append(e.date)
+        return max(dates, default=None)
 
     def today(self) -> dt.date:
         return self.freeze_today or dt.date.today()
@@ -298,6 +329,7 @@ def load_crops(dirs: list[Path]) -> dict[str, Crop]:
                 care=[_care_item(c) for c in _list(raw.get("care"))],
                 problems=_list(raw.get("problems")),
                 notes=raw.get("notes", ""),
+                icon=raw.get("icon") or {},
             )
     return crops
 
@@ -333,6 +365,28 @@ def load_region(region_id: str, dirs: list[Path]) -> Region:
     )
 
 
+def _load_log(raw_entries: list, where: str, problems: list[str]) -> list[LogEntry]:
+    log = []
+    for i, rl in enumerate(raw_entries):
+        lw = f"{where} log entry {i + 1}"
+        d = _date(rl.get("date"), lw, problems)
+        if d is None:
+            problems.append(f"{lw}: missing date")
+            continue
+        entry = LogEntry(
+            date=d,
+            note=str(rl.get("note", "")).strip(),
+            photos=_list(rl.get("photos")),
+            did=_list(rl.get("did")),
+            status=rl.get("status"),
+            plants=_list(rl.get("plants")),
+        )
+        if entry.status and entry.status not in STATUSES:
+            problems.append(f"{lw}: status '{entry.status}' is not one of {list(STATUSES)}")
+        log.append(entry)
+    return log
+
+
 def _load_plant(path: Path, problems: list[str]) -> Plant:
     raw = _read_yaml(path)
     where = path.name
@@ -356,23 +410,7 @@ def _load_plant(path: Path, problems: list[str]) -> Plant:
         if issue.status not in ISSUE_STATUSES:
             problems.append(f"{iw}: status '{issue.status}' should be one of {sorted(ISSUE_STATUSES)}")
         issues.append(issue)
-    log = []
-    for i, rl in enumerate(_list(raw.get("log"))):
-        lw = f"{where} log entry {i + 1}"
-        d = _date(rl.get("date"), lw, problems)
-        if d is None:
-            problems.append(f"{lw}: missing date")
-            continue
-        entry = LogEntry(
-            date=d,
-            note=str(rl.get("note", "")).strip(),
-            photos=_list(rl.get("photos")),
-            did=_list(rl.get("did")),
-            status=rl.get("status"),
-        )
-        if entry.status and entry.status not in STATUSES:
-            problems.append(f"{lw}: status '{entry.status}' is not one of {list(STATUSES)}")
-        log.append(entry)
+    log = _load_log(_list(raw.get("log")), where, problems)
     plant = Plant(
         id=pid,
         name=raw.get("name", pid),
@@ -480,6 +518,27 @@ def load_garden(root: str | Path) -> Garden:
     plants = [_load_plant(p, problems) for p in sorted((root / "plants").glob("*.yaml"))]
     plans = [_load_plan(p, problems) for p in sorted((root / "plans").glob("*.yaml"))]
 
+    garden_log = _load_log(_list(_read_yaml(root / "log.yaml").get("log")) if (root / "log.yaml").exists() else [], "log.yaml", problems)
+    todos = []
+    if (root / "todo.yaml").exists():
+        for i, rt in enumerate(_list(_read_yaml(root / "todo.yaml").get("todo"))):
+            tw = f"todo.yaml item {i + 1}"
+            if "key" not in rt or "title" not in rt:
+                problems.append(f"{tw}: needs a key and a title")
+                continue
+            todos.append(
+                Todo(
+                    key=rt["key"],
+                    title=rt["title"],
+                    why=str(rt.get("why", "")).strip(),
+                    minutes=int(rt.get("minutes", 30)),
+                    priority=int(rt.get("priority", 2)),
+                    not_before=_date(rt.get("not_before"), tw, problems),
+                    due=_date(rt.get("due"), tw, problems),
+                    plants=_list(rt.get("plants")),
+                )
+            )
+
     garden = Garden(
         root=root,
         name=raw.get("name", root.name),
@@ -492,6 +551,9 @@ def load_garden(root: str | Path) -> Garden:
         plans=plans,
         crops=crops,
         questions=_list(raw.get("questions")),
+        log=garden_log,
+        todos=todos,
+        routines=[_care_item(r) for r in _list(raw.get("routines"))],
         freeze_today=_date(raw.get("freeze_today"), "garden.yaml freeze_today", problems),
         weather_source=raw.get("weather_source", "open-meteo"),
         problems=problems,
@@ -507,6 +569,22 @@ def load_garden(root: str | Path) -> Garden:
         for _, photo in p.photos:
             if not (root / photo).exists():
                 problems.append(f"plants/{p.id}.yaml: photo '{photo}' does not exist")
+    plant_ids = {p.id for p in plants}
+    for e in garden_log:
+        for pid in e.plants:
+            if pid not in plant_ids:
+                problems.append(f"log.yaml {e.date}: plant '{pid}' does not exist")
+        for photo in e.photos:
+            if not (root / photo).exists():
+                problems.append(f"log.yaml {e.date}: photo '{photo}' does not exist")
+    seen_keys = set()
+    for t in todos:
+        if t.key in seen_keys:
+            problems.append(f"todo.yaml: key '{t.key}' is used twice")
+        seen_keys.add(t.key)
+        for pid in t.plants:
+            if pid not in plant_ids:
+                problems.append(f"todo.yaml {t.key}: plant '{pid}' does not exist")
     for plan in plans:
         if plan.area not in area_ids:
             problems.append(f"plans/{plan.id}.yaml: area '{plan.area}' is not defined in garden.yaml")

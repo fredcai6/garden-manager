@@ -1,6 +1,7 @@
 id: tomato
 name: Tomato
 emoji: 🍅
+icon: {shape: round, color: "#ef4b3c", accent: "#3f9d4a"}
 kind: annual
 height_ft: [4, 7]
 spacing_in: 24

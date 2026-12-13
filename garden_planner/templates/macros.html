@@ -9,11 +9,11 @@
     {% for row in rows %}{% for cell in row %}
       {% if cell.plant %}
       <a class="cell filled s-{{ cell.status }}" href="{{ root }}plants/{{ cell.plant.id }}.html" title="{{ cell.name }} ({{ cell.label }})">
-        <span class="em">{{ cell.emoji }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
+        <span class="em">{{ icon(cell.crop_id, cell.status, 44, cell.name) }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
       </a>
       {% elif cell.emoji %}
       <div class="cell filled s-{{ cell.status }}" title="{{ cell.name }} ({{ cell.label }})">
-        <span class="em">{{ cell.emoji }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
+        <span class="em">{{ icon(cell.crop_id, cell.status, 44, cell.name) }}</span><span class="nm">{{ cell.name }}</span><span class="lb">{{ cell.label }}</span>
       </div>
       {% else %}
       <div class="cell empty"><span class="lb">{{ cell.label }}</span></div>
@@ -33,7 +33,7 @@
     <div class="tmeta">
       <span>⏲ {{ t.minutes }} min</span>
       {% if t.due %}<span>{{ t.when(today) }}</span>{% endif %}
-      {% for pid in t.plant_ids[:4] %}{% set pl = g.plant(pid) %}{% if pl %}<a href="{{ root }}plants/{{ pid }}.html">{{ g.crop(pl.crop).emoji }} {{ pl.name }}</a>{% endif %}{% endfor %}
+      {% for pid in t.plant_ids[:4] %}{% set pl = g.plant(pid) %}{% if pl %}<a href="{{ root }}plants/{{ pid }}.html">{{ icon(pl.crop, pl.status, 20) }} {{ pl.name }}</a>{% endif %}{% endfor %}
       <code title="add this to a log entry's did: list when done">{{ t.key }}</code>
     </div>
   </div>
@@ -56,10 +56,12 @@
 {% macro plant_tile(p, g, statuses, photos, root) -%}
 <a class="tile s-{{ p.status }}" href="{{ root }}plants/{{ p.id }}.html">
   {% set last = p.photos[-1] if p.photos else None %}
-  {% if last and photos.get(last[1]) %}<img src="{{ root }}{{ photos[last[1]].thumb }}" alt="{{ p.name }}" loading="lazy">
-  {% else %}<div class="noimg">{{ g.crop(p.crop).emoji }}</div>{% endif %}
+  <div class="tile-pic">
+  {% if last and photos.get(last[1]) %}<img src="{{ root }}{{ photos[last[1]].thumb }}" alt="{{ p.name }}" loading="lazy"><span class="badge">{{ icon(p.crop, p.status, 64, p.name) }}</span>
+  {% else %}<div class="noimg">{{ icon(p.crop, p.status, 96, p.name) }}</div>{% endif %}
+  </div>
   <div class="tile-body">
-    <div class="tile-name">{{ g.crop(p.crop).emoji }} {{ p.name }}</div>
+    <div class="tile-name">{{ p.name }}</div>
     {{ pill(p.status, statuses) }}
     <div class="tile-sum">{{ p.summary | truncate(110) }}</div>
     <div class="tile-meta">seen {{ p.last_seen | ago }}</div>

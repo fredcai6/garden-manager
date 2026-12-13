@@ -29,6 +29,8 @@ areas:
       top_label: "⬆ North"
       bottom_label: "☀️ South"
     notes: free text
+routines:                        # garden-wide recurring jobs, same fields as crop care
+  - {key: weeding, title: Weed everything, every_days: 28, minutes: 30, why: optional}
 questions:                       # open questions shown on the status page
   - "Which end of the bed is the chili in?"
 # Only for demos/tests:
@@ -88,6 +90,34 @@ log:                             # append-only, oldest first. Never rewrite old 
 | planned | not in the ground yet |
 | done | pulled or dead; kept for the record and hidden from the map |
 
+## log.yaml (garden-wide log)
+
+For things not about one plant: the drip timer, weeding, buying soil. Same
+entry fields as a plant log, plus an optional `plants:` list naming the plants
+it touched. Append-only.
+
+```yaml
+log:
+  - date: 2026-12-13
+    note: Drip timer from 5 min daily to every 3 days.
+    did: [drip-winter]
+    plants: [kumquat, banana]
+```
+
+## todo.yaml (one-off jobs)
+
+```yaml
+todo:
+  - key: repot-citrus            # log this key in any `did:` to finish it
+    title: Repot the kumquat
+    why: optional explanation
+    minutes: 60
+    priority: 1                  # 1 soon, 2 normal, 3 nice to have
+    not_before: 2027-02-20       # optional: hidden until then
+    due: 2027-03-31              # optional: defaults to today once visible
+    plants: [kumquat]            # optional
+```
+
 ## plans/<id>.yaml
 
 ```yaml
@@ -121,6 +151,8 @@ as done:
 - seasonal chores: the chore key (`rose-prune`), done for this year's window.
 - issue checks: `check-<issue id>`. Logging this does not close the issue; update
   the issue's `next_check`, or set `status: resolved`.
+- to-dos: the to-do's key, done for good.
+- routines: the routine's key; the next one comes due `every_days` later.
 - plan steps: `buy-`, `sow-`, `plant-`, `pull-` followed by plan id, crop and cells,
   exactly as `garden today` prints them.
 

@@ -1,6 +1,7 @@
 id: marigold
 name: Marigold
 emoji: 🌼
+icon: {shape: flower, color: "#ffad33", accent: "#ff7a1a"}
 kind: flower
 height_ft: [0.5, 1.5]
 spacing_in: 8

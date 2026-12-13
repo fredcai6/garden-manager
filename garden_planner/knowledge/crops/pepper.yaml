@@ -1,6 +1,7 @@
 id: pepper
 name: Pepper
 emoji: 🌶️
+icon: {shape: pepper, color: "#e8503a", accent: "#3f9d4a"}
 kind: annual   # a perennial where it does not freeze; can be kept over winter
 height_ft: [1.5, 3]
 spacing_in: 18

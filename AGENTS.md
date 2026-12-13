@@ -12,6 +12,7 @@ made up. Use it for tests and the public demo, and never put real data in it.
 | `garden_planner/tasks.py` | works out tasks (issues, care, chores, plans, weather) and time-budget sessions |
 | `garden_planner/weather.py` | Open-Meteo forecast, cached in `<garden>/weather/forecast.json` |
 | `garden_planner/site.py` + `templates/` + `static/` | the static website |
+| `garden_planner/faces.py` | the little plant characters whose faces show each plant's status |
 | `garden_planner/cli.py` | `garden check / build / today / weather / keys` |
 | `garden_planner/knowledge/` | crop library and regions (YAML) |
 | `docs/data-format.md` | **the file format: read this before editing any garden** |
@@ -35,6 +36,9 @@ queues itself.
 
 This is the main job. Keep it small and faithful to what the person said.
 
+0. **Not about one plant?** (the timer, weeding, buying soil) Append to
+   `<garden>/log.yaml` instead, and add a one-off job to `todo.yaml` if
+   something needs doing later.
 1. **Find the plant file** in `<garden>/plants/`. If the plant is new, copy a
    similar file and change `id` (equal to the file name), `name`, `crop`, `area`,
    `cells`, `status`. If its crop is not in the library, add

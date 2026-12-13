@@ -5,7 +5,7 @@
 
 <section class="card plant-head s-{{ p.status }}">
   <div class="phead">
-    <div class="pemoji">{{ crop.emoji }}</div>
+    <div class="pemoji">{{ icon(p.crop, p.status, 110, p.name) }}</div>
     <div>
       <h2>{{ p.name }}</h2>
       <p class="sub">{{ crop.name }}{% if p.variety %} · {{ p.variety }}{% endif %} · {{ (g.area(p.area).name) if g.area(p.area) else p.area }}{% if p.cells %} · {{ p.cells | join(', ') }}{% endif %}{% if p.planted %} · planted {{ p.planted }}{% endif %}</p>

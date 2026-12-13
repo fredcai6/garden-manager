@@ -12,6 +12,9 @@ planner turns them into:
 - **a season page** with your bed plan on a grid, the dated steps (buy starts,
   plant out, first harvest), and a month-by-month calendar for your region
 
+Every plant gets a little character whose face shows how it's doing: grinning
+when it's thriving, worried when it's struggling, snoozing when it's dormant.
+
 There's no database and no server. A garden is a folder of YAML files, and the
 site is static HTML with no JavaScript. Chat assistants (or people) edit the
 files, and `garden build` turns them into a website.
@@ -37,6 +40,8 @@ the tool at it:
 my-garden/
   garden.yaml            where it is, your time budget, beds and pot groups
   plants/<id>.yaml       one file per plant: status, issues, log
+  log.yaml               garden-wide log (the timer, weeding...)
+  todo.yaml              one-off jobs (repot the lemon)
   plans/<id>.yaml        season plans: what goes where, and when
   photos/YYYY-MM-DD/     photos referenced from plant logs
   knowledge/crops/       optional: your own crops, or overrides of the built-in ones

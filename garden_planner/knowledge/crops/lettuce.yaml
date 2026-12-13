@@ -1,6 +1,7 @@
 id: lettuce
 name: Lettuce
 emoji: 🥬
+icon: {shape: leaf, color: "#a6e07a", accent: "#4e9a3a"}
 kind: annual
 height_ft: [0.5, 1]
 spacing_in: 8

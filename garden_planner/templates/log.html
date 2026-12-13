@@ -10,7 +10,8 @@
     <li>
       <div class="ldate">{{ e.date | nice }}</div>
       <div class="lbody">
-        <a href="plants/{{ p.id }}.html" class="lname">{{ g.crop(p.crop).emoji }} {{ p.name }}</a>
+        {% if p %}<a href="plants/{{ p.id }}.html" class="lname">{{ icon(p.crop, e.status or p.status, 26) }} {{ p.name }}</a>
+        {% else %}<span class="lname">🏡 Whole garden</span>{% for pid in e.plants %}{% set q = g.plant(pid) %}{% if q %} · <a href="plants/{{ pid }}.html">{{ q.name }}</a>{% endif %}{% endfor %}{% endif %}
         {% if e.status %}{{ pill(e.status, statuses) }}{% endif %}
         <p>{{ e.note }}</p>
         {% if e.did %}<div class="did">{% for k in e.did %}<span>✅ {{ k }}</span>{% endfor %}</div>{% endif %}

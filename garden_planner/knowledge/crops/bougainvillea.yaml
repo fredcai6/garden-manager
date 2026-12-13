@@ -1,6 +1,7 @@
 id: bougainvillea
 name: Bougainvillea
 emoji: 💮
+icon: {shape: flower, color: "#e04fb4", accent: "#fff2a8"}
 kind: shrub
 height_ft: [3, 15]
 notes: >
