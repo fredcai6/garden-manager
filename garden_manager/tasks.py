@@ -83,7 +83,7 @@ def issue_tasks(garden: Garden, today: dt.date) -> list[Task]:
             out.append(
                 Task(
                     key=key,
-                    title=f"{verb} {p.name}: {issue.title.lower()}",
+                    title=f"{verb} {p.name}: {issue.title[:1].lower() + issue.title[1:]}",
                     why=f"Open since {issue.opened:%b %d}. Next step: {first_action}",
                     minutes=10,
                     priority=1 if due <= today else 2,
