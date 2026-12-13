@@ -97,7 +97,7 @@ def fetch(lat: float, lon: float, timezone: str) -> dict:
             "forecast_days": 16,
         }
     )
-    req = urllib.request.Request(f"{API}?{query}", headers={"User-Agent": "garden-planner"})
+    req = urllib.request.Request(f"{API}?{query}", headers={"User-Agent": "garden-manager"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.load(resp)
     data["fetched_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")

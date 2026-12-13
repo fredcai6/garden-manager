@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "garden-planner"
+name = "garden-manager"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

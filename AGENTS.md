@@ -1,4 +1,4 @@
-# garden-planner: notes for agents
+# garden-manager: notes for agents
 
 This repo is the **tool**. A person's garden lives in a separate folder (often a
 private repo) that the tool reads. The demo garden in `examples/demo-garden/` is
@@ -8,13 +8,13 @@ made up. Use it for tests and the public demo, and never put real data in it.
 
 | path | what |
 |---|---|
-| `garden_planner/model.py` | loads and validates a garden folder |
-| `garden_planner/tasks.py` | works out tasks (issues, care, chores, plans, weather) and time-budget sessions |
-| `garden_planner/weather.py` | Open-Meteo forecast, cached in `<garden>/weather/forecast.json` |
-| `garden_planner/site.py` + `templates/` + `static/` | the static website |
-| `garden_planner/faces.py` | the little plant characters whose faces show each plant's status |
-| `garden_planner/cli.py` | `garden check / build / today / weather / keys` |
-| `garden_planner/knowledge/` | crop library and regions (YAML) |
+| `garden_manager/model.py` | loads and validates a garden folder |
+| `garden_manager/tasks.py` | works out tasks (issues, care, chores, plans, weather) and time-budget sessions |
+| `garden_manager/weather.py` | Open-Meteo forecast, cached in `<garden>/weather/forecast.json` |
+| `garden_manager/site.py` + `templates/` + `static/` | the static website |
+| `garden_manager/faces.py` | the little plant characters whose faces show each plant's status |
+| `garden_manager/cli.py` | `garden check / build / today / weather / keys` |
+| `garden_manager/knowledge/` | crop library and regions (YAML) |
 | `docs/data-format.md` | **the file format: read this before editing any garden** |
 | `scripts/screenshot.sh` | screenshots of a built site for a visual check |
 

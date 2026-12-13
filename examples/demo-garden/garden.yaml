@@ -1,6 +1,6 @@
 # A made-up garden for tests and the public demo. Not a real place.
 name: Sunny Corner Demo Garden
-tagline: a made-up garden to show what the planner does
+tagline: a made-up garden to show what garden-manager does
 region: socal-coastal
 location:
   name: Somewhere sunny, CA

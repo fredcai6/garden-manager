@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from garden_planner.model import load_garden
+from garden_manager.model import load_garden
 
 GARDEN = """
 name: Test

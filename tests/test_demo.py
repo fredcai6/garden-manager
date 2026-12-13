@@ -3,10 +3,10 @@
 import datetime as dt
 from pathlib import Path
 
-from garden_planner import tasks, weather
-from garden_planner.cli import main
-from garden_planner.model import load_garden
-from garden_planner.site import build
+from garden_manager import tasks, weather
+from garden_manager.cli import main
+from garden_manager.model import load_garden
+from garden_manager.site import build
 
 DEMO = Path(__file__).parent.parent / "examples" / "demo-garden"
 
@@ -49,7 +49,7 @@ def test_same_job_on_several_plants_is_one_task():
 def test_logged_work_drops_off(tmp_path):
     g = demo()
     lemon = g.plant("meyer-lemon")
-    from garden_planner.model import LogEntry
+    from garden_manager.model import LogEntry
 
     lemon.log.append(LogEntry(date=g.today(), note="fed", did=["citrus-feed"]))
     ts = tasks.all_tasks(g, weather.load(g, allow_fetch=False))
@@ -100,8 +100,8 @@ def test_garden_log_todos_and_routines():
 
 
 def test_faces_render_for_every_crop_and_status():
-    from garden_planner import faces
-    from garden_planner.model import STATUSES
+    from garden_manager import faces
+    from garden_manager.model import STATUSES
 
     g = demo()
     for crop in g.crops.values():

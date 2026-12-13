@@ -160,6 +160,6 @@ as done:
 
 ## knowledge/
 
-The built-in library is `garden_planner/knowledge/`. A garden can add or
+The built-in library is `garden_manager/knowledge/`. A garden can add or
 override crops and regions in its own `knowledge/crops/<id>.yaml` and
 `knowledge/regions/<id>.yaml`, using the same fields as the built-in files.

@@ -1,8 +1,8 @@
-# garden-planner 🍅🌶️🌿
+# garden-manager 🍅🌶️🌿
 
 A cheerful status page and planner for a small home garden: a raised bed, a few
 pots, a rose or two. You keep a short note per plant in plain text files, and the
-planner turns them into:
+garden-manager turns them into:
 
 - **a status page** showing what's in the ground, how each plant is doing, what
   needs some love, and the week's weather
@@ -49,7 +49,7 @@ my-garden/
 ```
 
 ```bash
-uv run --project ~/path/to/garden-planner garden build ~/path/to/my-garden
+uv run --project ~/path/to/garden-manager garden build ~/path/to/my-garden
 ```
 
 Start by copying `examples/demo-garden/`. The full file format is in
@@ -58,11 +58,11 @@ from a photo or a chat message is in [AGENTS.md](AGENTS.md).
 
 ## What's built in
 
-- **Crop library** (`garden_planner/knowledge/crops/`): tomato, pepper, basil,
+- **Crop library** (`garden_manager/knowledge/crops/`): tomato, pepper, basil,
   lettuce, radish, snap pea, marigold, citrus, kumquat, rose, banana, plumeria,
   bougainvillea, pansy. Each has its size, spacing, routine care (how often, in
   which months) and common problems.
-- **Region** (`garden_planner/knowledge/regions/`): coastal Southern California
+- **Region** (`garden_manager/knowledge/regions/`): coastal Southern California
   with monthly climate normals, local quirks and seasonal chores. Add a file for
   your own region.
 - **Weather**: a 16-day forecast from [Open-Meteo](https://open-meteo.com/) (free,
@@ -70,7 +70,7 @@ from a photo or a chat message is in [AGENTS.md](AGENTS.md).
 
 ## How tasks are worked out
 
-`garden_planner/tasks.py` collects tasks from five places: open issues due for a
+`garden_manager/tasks.py` collects tasks from five places: open issues due for a
 check, routine care that's due (going by when each plant's log says it was last
 done), the region's seasonal chores, dated steps from season plans, and the
 forecast. Plants nobody has looked at in three weeks get a walk-around reminder.
