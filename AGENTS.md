@@ -17,6 +17,7 @@ made up. Use it for tests and the public demo, and never put real data in it.
 | `garden_manager/knowledge/` | crop library and regions (YAML) |
 | `docs/data-format.md` | **the file format: read this before editing any garden** |
 | `scripts/screenshot.sh` | screenshots of a built site for a visual check |
+| `scripts/publish-demo.sh` | rebuilds the demo garden onto GitHub Pages (demo only, never a real garden) |
 
 ## Checks
 

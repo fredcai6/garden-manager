@@ -19,7 +19,7 @@ There's no database and no server. A garden is a folder of YAML files, and the
 site is static HTML with no JavaScript. Chat assistants (or people) edit the
 files, and `garden build` turns them into a website.
 
-**Demo:** `examples/demo-garden/` is a made-up garden used for tests and the demo.
+**Demo:** https://fredcai6.github.io/garden-manager/ shows `examples/demo-garden/`, a made-up garden that is also the test fixture. Republish it with `scripts/publish-demo.sh`.
 
 ## Quick start
 
