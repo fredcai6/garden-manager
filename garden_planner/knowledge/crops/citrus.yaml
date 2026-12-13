@@ -16,7 +16,7 @@ care:
     months: [2, 3, 4, 5, 6, 7, 8, 9, 10]
     why: Citrus food with micronutrients, roughly every six weeks Feb–Oct.
   - key: citrus-soil-check
-    title: "Finger-test the soil in {name}'s pot"
+    title: "Finger-test the soil in the pot for {name}"
     every_days: 14
     minutes: 2
     months: [11, 12, 1, 2, 3]

@@ -74,3 +74,13 @@ def test_build_writes_every_page(tmp_path):
         assert (out / page).exists(), page
     html = (out / "index.html").read_text()
     assert "Sunny Corner Demo Garden" in html and "Shishito" in html
+
+
+def test_fresh_issue_is_due_now(tmp_path):
+    g = demo()
+    shishito = g.plant("shishito")
+    issue = shishito.issues[0]
+    issue.next_check = g.today() + dt.timedelta(days=10)
+    ts = tasks.issue_tasks(g, g.today())
+    t = next(t for t in ts if t.key == "check-shishito-aphids")
+    assert t.due == g.today() and t.title.startswith("Start on")

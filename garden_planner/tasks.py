@@ -50,6 +50,8 @@ class Task:
     def when(self, today: dt.date) -> str:
         if self.due is None:
             return ""
+        if self.kind == "season" and self.due > today:
+            return f"by {self.due:%b} {self.due.day}"
         delta = (self.due - today).days
         if delta < -1:
             return f"due {-delta} days ago"
@@ -69,14 +71,18 @@ def issue_tasks(garden: Garden, today: dt.date) -> list[Task]:
     out = []
     for p in garden.plants:
         for issue in p.open_issues:
-            due = issue.next_check or today
+            key = f"check-{issue.id}"
+            started = any(e.date >= issue.opened and key in e.did for e in p.log)
+            # A fresh issue nobody has acted on yet is due now; after that, at next_check.
+            due = (issue.next_check or today) if started else min(issue.next_check or today, today)
             if (due - today).days > LOOKAHEAD_DAYS:
                 continue
             first_action = issue.actions[0] if issue.actions else "look it over and log what you see"
+            verb = "Check" if started else "Start on"
             out.append(
                 Task(
-                    key=f"check-{issue.id}",
-                    title=f"Check {p.name}: {issue.title.lower()}",
+                    key=key,
+                    title=f"{verb} {p.name}: {issue.title.lower()}",
                     why=f"Open since {issue.opened:%b %d}. Next step: {first_action}",
                     minutes=10,
                     priority=1 if due <= today else 2,
@@ -112,7 +118,7 @@ def _names(names: list[str]) -> str:
 def care_tasks(garden: Garden, today: dt.date) -> list[Task]:
     """Routine care that is due. The same job on several plants (feeding three
     tomatoes) becomes one task listing them all."""
-    groups: dict[tuple[str, str], list] = {}
+    groups: dict[str, list] = {}
     for p in garden.plants:
         if not p.active or p.status == "dormant":
             continue
@@ -129,9 +135,9 @@ def care_tasks(garden: Garden, today: dt.date) -> list[Task]:
             )
             if (due - today).days > LOOKAHEAD_DAYS:
                 continue
-            groups.setdefault((c.key, p.crop), []).append((p, c, last, due))
+            groups.setdefault(c.key, []).append((p, c, last, due))
     out = []
-    for (key, _crop), items in groups.items():
+    for key, items in groups.items():
         items.sort(key=lambda x: x[3])
         plants = [x[0] for x in items]
         c = items[0][1]
@@ -331,7 +337,9 @@ def plan_session(tasks: list[Task], minutes: int, today: dt.date, horizon_days: 
     """Fill a time budget, most urgent first, only with tasks due within the horizon."""
     chosen, used = [], 0
     for t in tasks:
-        if t.due and (t.due - today).days > horizon_days:
+        # an urgent seasonal chore is "due" for its whole window
+        due = today if (t.kind == "season" and t.priority == 1) else t.due
+        if due and (due - today).days > horizon_days:
             continue
         if used + t.minutes <= minutes:
             chosen.append(t)
