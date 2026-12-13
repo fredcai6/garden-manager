@@ -13,7 +13,10 @@ made up. Use it for tests and the public demo, and never put real data in it.
 | `garden_manager/weather.py` | Open-Meteo forecast, cached in `<garden>/weather/forecast.json` |
 | `garden_manager/site.py` + `templates/` + `static/` | the static website |
 | `garden_manager/faces.py` | the little plant characters whose faces show each plant's status |
-| `garden_manager/cli.py` | `garden check / build / today / weather / keys` |
+| `garden_manager/cli.py` | `garden check / build / today / weather / keys / frames` |
+| `garden_manager/video.py` | stage 1 of the video pipeline: sharp, distinct frames + audio from a clip |
+| `garden_manager/bot/` | the Telegram garden bot: instant commands, everything else handed to a helper agent (`claude -p`) |
+| `docs/video-pipeline.md` | the walk-around video design (stage 1 built, 2–5 designed) |
 | `garden_manager/knowledge/` | crop library and regions (YAML) |
 | `docs/data-format.md` | **the file format: read this before editing any garden** |
 | `scripts/screenshot.sh` | screenshots of a built site for a visual check |
@@ -62,6 +65,18 @@ Reading a photo: describe what is visible (leaf colour and pattern, which leaves
 old or new, spots, pests, wilting, fruit). Say how sure you are. Check the crop's
 `problems:` list for matching signs. Don't claim a diagnosis the photo can't
 support. Open an issue with suspects and a next check instead.
+
+## The garden bot
+
+Its own Telegram bot (not the journal bot), run with `python -m garden_manager.bot`;
+settings are listed at the top of `garden_manager/bot/__main__.py`. `/today`,
+`/status` and `/new` answer straight from the files. Other messages are saved
+to `<garden>/inbox/` and handed to the helper: Claude Code headless, run
+inside the garden folder, with a short list of allowed tools. Its final
+message is the reply. The prompt is `PROMPT` in `bot/agent.py`. When you are
+that helper, follow "Logging a garden update" above.
+
+Install with `uv sync --extra bot` (adds python-telegram-bot and a bundled ffmpeg).
 
 ## Changing the tool
 

@@ -1,0 +1,23 @@
+id: mint
+name: Mint
+emoji: 🌱
+icon: {shape: leaf, color: "#4fd18b", accent: "#1f8a55"}
+kind: perennial
+height_ft: [1, 2]
+spacing_in: 18
+companions: []
+notes: >
+  Keep it in its own pot: in a bed it takes over. Likes regular water and
+  some afternoon shade. Cut it back hard when it gets leggy and it comes back
+  bushy.
+care:
+  - key: mint-trim
+    title: "Cut back {name}"
+    every_days: 45
+    minutes: 5
+    months: [3, 4, 5, 6, 7, 8, 9, 10]
+    why: Harvesting or a hard trim keeps it bushy and stops it flowering.
+problems:
+  - name: Rust
+    signs: Orange spots under the leaves.
+    action: Cut the whole plant to the soil and bin the clippings; it regrows clean.

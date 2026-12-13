@@ -5,6 +5,7 @@
   today    print what to do, as plain text (for chat bots and terminals)
   weather  refresh the cached forecast
   keys     list the `did:` keys a log entry can use to mark work as done
+  frames   pull sharp, distinct frames out of a video: garden frames VIDEO --out DIR
 """
 
 from __future__ import annotations
@@ -29,26 +30,44 @@ def cmd_check(garden) -> int:
     return 1
 
 
-def cmd_today(garden, minutes: int | None, offline: bool) -> int:
+def today_text(garden, minutes: int | None = None, offline: bool = False) -> str:
+    """The day's plan as plain text (terminal and chat bots)."""
     forecast = weather_mod.load(garden, allow_fetch=not offline)
     tasks = tasks_mod.all_tasks(garden, forecast)
     today = garden.today()
-    print(f"{garden.name} — {today:%A %B} {today.day}")
+    lines = [f"{garden.name} — {today:%A %B} {today.day}"]
     for d in forecast.window(today, 3):
-        print(f"  {d.date:%a}  {d.emoji} {d.high:.0f}/{d.low:.0f}°F  rain {d.rain_in:.2f} in ({d.rain_chance}%)")
+        lines.append(f"  {d.date:%a}  {d.emoji} {d.high:.0f}/{d.low:.0f}°F  rain {d.rain_in:.2f} in ({d.rain_chance}%)")
     if forecast.error:
-        print(f"  ({forecast.error})")
+        lines.append(f"  ({forecast.error})")
     if minutes:
         chosen = tasks_mod.plan_session(tasks, minutes, today, tasks_mod.LOOKAHEAD_DAYS if minutes > 60 else 7)
-        print(f"\nWith {minutes} minutes:")
+        lines.append(f"\nWith {minutes} minutes:")
     else:
         chosen = tasks
-        print("\nEverything on the list:")
+        lines.append("\nEverything on the list:")
     for t in chosen:
-        print(f"  {t.emoji} {t.title}  [{t.minutes} min, {t.when(today)}]  (key: {t.key})")
-        print(f"      {t.why}")
+        lines.append(f"  {t.emoji} {t.title}  [{t.minutes} min, {t.when(today)}]  (key: {t.key})")
+        lines.append(f"      {t.why}")
     if not chosen:
-        print("  Nothing pressing. Enjoy the garden. 🌼")
+        lines.append("  Nothing pressing. Enjoy the garden. 🌼")
+    return "\n".join(lines)
+
+
+def cmd_today(garden, minutes: int | None, offline: bool) -> int:
+    print(today_text(garden, minutes, offline))
+    return 0
+
+
+def cmd_frames(video: Path, out: Path, every: float, max_frames: int) -> int:
+    from .video import extract_frames
+
+    result = extract_frames(video, out, every_s=every, max_frames=max_frames)
+    print(f"kept {len(result['frames'])} frames from {result['duration_s']:.0f}s of video -> {out}")
+    for f in result["frames"]:
+        print(f"  t={f['t']:6.1f}s  sharpness={f['sharpness']:7.1f}  {f['file']}")
+    if result.get("audio"):
+        print(f"audio: {result['audio']}")
     return 0
 
 
@@ -67,12 +86,19 @@ def cmd_keys(garden) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="garden", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "build", "today", "weather", "keys"])
-    ap.add_argument("garden", type=Path, help="garden folder (holds garden.yaml)")
+    ap.add_argument("command", choices=["check", "build", "today", "weather", "keys", "frames"])
+    ap.add_argument("garden", type=Path, help="garden folder (holds garden.yaml); for frames, the video file")
     ap.add_argument("--out", type=Path, help="build: output folder (default <garden>/site)")
     ap.add_argument("--minutes", type=int, help="today: plan for this many minutes")
     ap.add_argument("--offline", action="store_true", help="never fetch weather; use the saved forecast")
+    ap.add_argument("--every", type=float, default=1.0, help="frames: seconds between sampled frames")
+    ap.add_argument("--max-frames", type=int, default=40, help="frames: keep at most this many")
     args = ap.parse_args(argv)
+
+    if args.command == "frames":
+        if not args.out:
+            ap.error("frames needs --out DIR")
+        return cmd_frames(args.garden, args.out, args.every, args.max_frames)
 
     try:
         garden = load_garden(args.garden)

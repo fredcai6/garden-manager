@@ -1,0 +1,15 @@
+id: beet
+name: Beet
+emoji: 🟣
+icon: {shape: round, color: "#a3305a", accent: "#4e9a3a"}
+kind: annual
+height_ft: [0.8, 1.2]
+spacing_in: 4
+days_to_harvest: [50, 70]
+companions: [lettuce, onion]
+notes: A cool-season crop in coastal California. The leaves are good to eat too. Each "seed" is a cluster, so thin to one seedling per spot.
+care: []
+problems:
+  - name: Leaf miners
+    signs: Pale blotchy tunnels in the leaves.
+    action: Pick off the affected leaves.

@@ -56,11 +56,20 @@ Start by copying `examples/demo-garden/`. The full file format is in
 [docs/data-format.md](docs/data-format.md). How an assistant should log updates
 from a photo or a chat message is in [AGENTS.md](AGENTS.md).
 
+## The garden bot (optional)
+
+A Telegram bot of its own: tell it what you did, send photos or a short
+walk-around video, or ask `/today 30`. It saves what you send, and a helper
+agent (Claude Code, headless, on your own subscription) updates the garden
+files and republishes the page. Setup: `uv sync --extra bot`, make a bot with
+BotFather, then see `garden_manager/bot/__main__.py` for the settings. The
+video plan is in [docs/video-pipeline.md](docs/video-pipeline.md).
+
 ## What's built in
 
 - **Crop library** (`garden_manager/knowledge/crops/`): tomato, pepper, basil,
-  lettuce, radish, snap pea, marigold, citrus, kumquat, rose, banana, plumeria,
-  bougainvillea, pansy. Each has its size, spacing, routine care (how often, in
+  lettuce, radish, beet, snap pea, marigold, citrus, kumquat, rose, banana,
+  plumeria, bougainvillea, pansy, mint. Each has its size, spacing, routine care (how often, in
   which months) and common problems.
 - **Region** (`garden_manager/knowledge/regions/`): coastal Southern California
   with monthly climate normals, local quirks and seasonal chores. Add a file for

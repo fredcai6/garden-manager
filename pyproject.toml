@@ -11,6 +11,10 @@ dependencies = [
     "pillow>=10",
 ]
 
+[project.optional-dependencies]
+# The Telegram bot and video frame extraction (ffmpeg comes bundled with imageio-ffmpeg).
+bot = ["python-telegram-bot>=21", "imageio-ffmpeg>=0.5"]
+
 [project.scripts]
 garden = "garden_manager.cli:main"
 
