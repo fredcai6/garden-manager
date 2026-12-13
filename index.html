@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Corner Demo Garden</title>
+<link rel="stylesheet" href="static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a href="index.html" class="logo"><svg class="buddy" width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><circle cx="40" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="60" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="46.6" r="1.2" fill="#fff"/><path d="M44 59 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></a>
+    <div>
+      <h1><a href="index.html">Sunny Corner Demo Garden</a></h1>
+      <p class="tagline">Sat May 15 · Somewhere sunny, CA · a made-up garden to show what garden-manager does</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html" class="on">🏡 Status</a>
+    <a href="today.html" class="">⏱️ Today</a>
+    <a href="season.html" class="">🗓️ Season</a>
+    <a href="log.html" class="">📓 Log</a>
+  </nav>
+</header>
+<main>
+
+
+<section class="hero">
+  <p class="cheer">Mostly happy! 1 plant could use a hug.</p>
+  <div class="counts">
+    
+    <div class="count s-thriving"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><path d="M35 49 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 49 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 56 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 60 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg><span class="big">4</span><span>Thriving</span></div>
+    
+    <div class="count s-ok"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><circle cx="40" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="60" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="46.6" r="1.2" fill="#fff"/><path d="M43 57 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></svg><span class="big">4</span><span>Doing fine</span></div>
+    
+    <div class="count s-watch"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><circle cx="40" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="60" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="46.6" r="1.2" fill="#fff"/><path d="M44 59 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="big">1</span><span>Keep an eye on it</span></div>
+    
+    <div class="count s-struggling"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><path d="M34 42 l9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 42 l-9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="60" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="46.6" r="1.2" fill="#fff"/><path d="M43 62 q7 -7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M80 18 q-5 8 0 10 q5 -2 0 -10 z" fill="#5fb7f5"/></svg><span class="big">1</span><span>Struggling</span></div>
+    
+    <div class="count s-done"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(0 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(45 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(90 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(135 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(180 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(225 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(270 50 50)"/><rect x="47" y="2" width="6" height="14" rx="3" fill="#ffb800" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="30" fill="#ffd34d"/><path d="M35 48 q5 5 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 48 q5 5 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 58 q6 4 12 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="big">1</span><span>Finished</span></div>
+    
+  </div>
+  <div class="wx">
+  
+  <div class="wday">
+    <div class="wd">Sat<small>May 15</small></div>
+    <div class="we" title="Overcast">☁️</div>
+    <div class="wt"><b>68°</b> / 58°</div>
+    <div class="wr">5%</div>
+  </div>
+  
+  <div class="wday">
+    <div class="wd">Sun<small>May 16</small></div>
+    <div class="we" title="Overcast">☁️</div>
+    <div class="wt"><b>69°</b> / 58°</div>
+    <div class="wr">5%</div>
+  </div>
+  
+  <div class="wday">
+    <div class="wd">Mon<small>May 17</small></div>
+    <div class="we" title="Partly cloudy">⛅</div>
+    <div class="wt"><b>71°</b> / 59°</div>
+    <div class="wr">3%</div>
+  </div>
+  
+  <div class="wday">
+    <div class="wd">Tue<small>May 18</small></div>
+    <div class="we" title="Mostly clear">🌤️</div>
+    <div class="wt"><b>74°</b> / 60°</div>
+    <div class="wr">2%</div>
+  </div>
+  
+  <div class="wday">
+    <div class="wd">Wed<small>May 19</small></div>
+    <div class="we" title="Clear">☀️</div>
+    <div class="wt"><b>78°</b> / 61°</div>
+    <div class="wr">0%</div>
+  </div>
+  
+  <div class="wday">
+    <div class="wd">Thu<small>May 20</small></div>
+    <div class="we" title="Clear">☀️</div>
+    <div class="wt"><b>84°</b> / 63°</div>
+    <div class="wr">0%</div>
+  </div>
+  
+  <div class="wday hot">
+    <div class="wd">Fri<small>May 21</small></div>
+    <div class="we" title="Mostly clear">🌤️</div>
+    <div class="wt"><b>91°</b> / 66°</div>
+    <div class="wr">0%</div>
+  </div>
+  
+</div>
+  
+</section>
+
+<div class="cols">
+<section class="card sunny">
+  <h2>✨ Up next</h2>
+  
+  <p class="sub">Your usual half hour (30 of 30 min) · <a href="today.html">more plans →</a></p>
+  <ul class="tasks"><li class="task k-check p1">
+  <span class="temoji">🔍</span>
+  <div class="tbody">
+    <div class="ttitle">Start on Early Girl: brown ringed spots on lower leaves</div>
+    <div class="twhy">Open since May 10. Next step: Pull the spotted leaves and bin them (not compost)</div>
+    <div class="tmeta">
+      <span>⏲ 10 min</span>
+      <span>due yesterday</span>
+      <a href="plants/early-girl.html"><svg class="buddy" width="20" height="20" viewBox="0 0 100 100" role="img" aria-label=""><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M44 67 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg> Early Girl</a>
+      <code title="add this to a log entry's did: list when done">check-early-girl-spots</code>
+    </div>
+  </div>
+</li><li class="task k-todo p1">
+  <span class="temoji">📌</span>
+  <div class="tbody">
+    <div class="ttitle">Put cages on the tomatoes before they flop</div>
+    <div class="twhy">Sun Gold is already head-high.</div>
+    <div class="tmeta">
+      <span>⏲ 20 min</span>
+      <span>due today</span>
+      <a href="plants/sungold.html"><svg class="buddy" width="20" height="20" viewBox="0 0 100 100" role="img" aria-label=""><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><path d="M35 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 64 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 68 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg> Sun Gold</a><a href="plants/early-girl.html"><svg class="buddy" width="20" height="20" viewBox="0 0 100 100" role="img" aria-label=""><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M44 67 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg> Early Girl</a><a href="plants/cherokee.html"><svg class="buddy" width="20" height="20" viewBox="0 0 100 100" role="img" aria-label=""><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M43 65 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg> Cherokee Purple</a>
+      <code title="add this to a log entry's did: list when done">tomato-cages</code>
+    </div>
+  </div>
+</li></ul>
+  
+</section>
+
+<section class="card rosy">
+  <h2>💛 Needs some love</h2>
+  
+  <ul class="attn">
+    
+    <li>
+      <a href="plants/shishito.html" class="attn-name"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" role="img" aria-label=""><path d="M50 18 c4 -8 12 -10 14 -10" stroke="#3f9d4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30 c10 -10 30 -10 40 0 c6 20 0 46 -20 62 c-8 6 -12 2 -12 -4 c0 -22 -14 -36 -8 -58 z" fill="#e8503a"/><path d="M34 28 q16 -8 32 0 q-16 6 -32 0" fill="#3f9d4a"/><g transform="translate(49 52) scale(1.05) translate(-49 -52)"><path d="M33 42 l9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M65 42 l-9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="39" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="40.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="59" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="60.2" cy="46.6" r="1.2" fill="#fff"/><path d="M42 62 q7 -7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M80 18 q-5 8 0 10 q5 -2 0 -10 z" fill="#5fb7f5"/></svg> Shishito</a> <span class="pill s-struggling">🆘 Struggling</span>
+      <div class="attn-sum">Leaves pale and curled, and aphids on the new growth.</div>
+      <div class="issue-line">🩺 Aphids on new growth · check May 16</div>
+    </li>
+    
+    <li>
+      <a href="plants/early-girl.html" class="attn-name"><svg class="buddy" width="34" height="34" viewBox="0 0 100 100" role="img" aria-label=""><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M44 67 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg> Early Girl</a> <span class="pill s-watch">👀 Keep an eye on it</span>
+      <div class="attn-sum">Growing well but brown ringed spots on two of the lowest leaves.</div>
+      <div class="issue-line">🩺 Brown ringed spots on lower leaves · check May 14</div>
+    </li>
+    
+  </ul>
+  
+</section>
+</div>
+
+
+<section class="card area">
+  <h2>🟫 Raised bed
+    <small>4 × 8 ft</small></h2>
+  <p class="sub">Cedar, 12 inches deep, drip line with one emitter per square foot.</p>
+  
+  
+    <div class="area-grid">
+      <div class="bedwrap">
+  <div class="compass">⬆ North (tall plants)</div>
+  <div class="bed" style="grid-template-columns: repeat(4, 1fr);">
+    
+      
+      <a class="cell filled s-thriving" href="plants/sungold.html" title="Sun Gold (A1)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Sun Gold"><title>Sun Gold</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><path d="M35 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 64 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 68 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></span><span class="nm">Sun Gold</span><span class="lb">A1</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">B1</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">C1</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D1</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">A2</span></div>
+      
+    
+      
+      <a class="cell filled s-thriving" href="plants/basil-1.html" title="Genovese basil (B2)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Genovese basil"><title>Genovese basil</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#5cbf5f"/><path d="M50 90 L50 24" stroke="#2f7d38" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><path d="M35 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 60 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 64 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></span><span class="nm">Genovese basil</span><span class="lb">B2</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-thriving" href="plants/basil-1.html" title="Genovese basil (C2)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Genovese basil"><title>Genovese basil</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#5cbf5f"/><path d="M50 90 L50 24" stroke="#2f7d38" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><path d="M35 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 60 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 64 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></span><span class="nm">Genovese basil</span><span class="lb">C2</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-watch" href="plants/early-girl.html" title="Early Girl (D2)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Early Girl"><title>Early Girl</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M44 67 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></span><span class="nm">Early Girl</span><span class="lb">D2</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/cherokee.html" title="Cherokee Purple (A3)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Cherokee Purple"><title>Cherokee Purple</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M43 65 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Cherokee Purple</span><span class="lb">A3</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">B3</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">C3</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D3</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">A4</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">B4</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">C4</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D4</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">A5</span></div>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/lettuce.html" title="Lettuce mix (B5)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Lettuce mix"><title>Lettuce mix</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#a6e07a"/><path d="M50 90 L50 24" stroke="#4e9a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><circle cx="40" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="50.6" r="1.2" fill="#fff"/><circle cx="60" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="50.6" r="1.2" fill="#fff"/><path d="M43 61 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Lettuce mix</span><span class="lb">B5</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/lettuce.html" title="Lettuce mix (C5)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Lettuce mix"><title>Lettuce mix</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#a6e07a"/><path d="M50 90 L50 24" stroke="#4e9a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><circle cx="40" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="50.6" r="1.2" fill="#fff"/><circle cx="60" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="50.6" r="1.2" fill="#fff"/><path d="M43 61 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Lettuce mix</span><span class="lb">C5</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D5</span></div>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/jalapeno.html" title="Jalapeño (A6)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Jalapeño"><title>Jalapeño</title><path d="M50 18 c4 -8 12 -10 14 -10" stroke="#3f9d4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30 c10 -10 30 -10 40 0 c6 20 0 46 -20 62 c-8 6 -12 2 -12 -4 c0 -22 -14 -36 -8 -58 z" fill="#e8503a"/><path d="M34 28 q16 -8 32 0 q-16 6 -32 0" fill="#3f9d4a"/><g transform="translate(49 52) scale(1.05) translate(-49 -52)"><circle cx="39" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="40.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="59" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="60.2" cy="46.6" r="1.2" fill="#fff"/><path d="M42 57 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="66" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Jalapeño</span><span class="lb">A6</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/lettuce.html" title="Lettuce mix (B6)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Lettuce mix"><title>Lettuce mix</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#a6e07a"/><path d="M50 90 L50 24" stroke="#4e9a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><circle cx="40" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="50.6" r="1.2" fill="#fff"/><circle cx="60" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="50.6" r="1.2" fill="#fff"/><path d="M43 61 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Lettuce mix</span><span class="lb">B6</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-ok" href="plants/lettuce.html" title="Lettuce mix (C6)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Lettuce mix"><title>Lettuce mix</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#a6e07a"/><path d="M50 90 L50 24" stroke="#4e9a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><circle cx="40" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="50.6" r="1.2" fill="#fff"/><circle cx="60" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="50.6" r="1.2" fill="#fff"/><path d="M43 61 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></span><span class="nm">Lettuce mix</span><span class="lb">C6</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D6</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">A7</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">B7</span></div>
+      
+    
+      
+      <div class="cell empty"><span class="lb">C7</span></div>
+      
+    
+      
+      <a class="cell filled s-struggling" href="plants/shishito.html" title="Shishito (D7)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Shishito"><title>Shishito</title><path d="M50 18 c4 -8 12 -10 14 -10" stroke="#3f9d4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30 c10 -10 30 -10 40 0 c6 20 0 46 -20 62 c-8 6 -12 2 -12 -4 c0 -22 -14 -36 -8 -58 z" fill="#e8503a"/><path d="M34 28 q16 -8 32 0 q-16 6 -32 0" fill="#3f9d4a"/><g transform="translate(49 52) scale(1.05) translate(-49 -52)"><path d="M33 42 l9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M65 42 l-9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="39" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="40.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="59" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="60.2" cy="46.6" r="1.2" fill="#fff"/><path d="M42 62 q7 -7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M80 18 q-5 8 0 10 q5 -2 0 -10 z" fill="#5fb7f5"/></svg></span><span class="nm">Shishito</span><span class="lb">D7</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">A8</span></div>
+      
+    
+      
+      <a class="cell filled s-thriving" href="plants/marigolds.html" title="French marigolds (B8)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="French marigolds"><title>French marigolds</title><circle cx="77.0" cy="50.0" r="17" fill="#ffad33"/><circle cx="58.3" cy="75.7" r="17" fill="#ffad33"/><circle cx="28.2" cy="65.9" r="17" fill="#ffad33"/><circle cx="28.2" cy="34.1" r="17" fill="#ffad33"/><circle cx="58.3" cy="24.3" r="17" fill="#ffad33"/><circle cx="50" cy="50" r="25" fill="#ff7a1a"/><g transform="translate(50 51) scale(1.0) translate(-50 -51)"><path d="M35 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 55 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 59 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></span><span class="nm">French marigolds</span><span class="lb">B8</span>
+      </a>
+      
+    
+      
+      <a class="cell filled s-thriving" href="plants/marigolds.html" title="French marigolds (C8)">
+        <span class="em"><svg class="buddy" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="French marigolds"><title>French marigolds</title><circle cx="77.0" cy="50.0" r="17" fill="#ffad33"/><circle cx="58.3" cy="75.7" r="17" fill="#ffad33"/><circle cx="28.2" cy="65.9" r="17" fill="#ffad33"/><circle cx="28.2" cy="34.1" r="17" fill="#ffad33"/><circle cx="58.3" cy="24.3" r="17" fill="#ffad33"/><circle cx="50" cy="50" r="25" fill="#ff7a1a"/><g transform="translate(50 51) scale(1.0) translate(-50 -51)"><path d="M35 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 55 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 59 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></span><span class="nm">French marigolds</span><span class="lb">C8</span>
+      </a>
+      
+    
+      
+      <div class="cell empty"><span class="lb">D8</span></div>
+      
+    
+  </div>
+  <div class="compass">☀️ South</div>
+</div>
+      <div class="area-side">
+        
+          <a class="tile s-thriving" href="plants/basil-1.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Genovese basil"><title>Genovese basil</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#5cbf5f"/><path d="M50 90 L50 24" stroke="#2f7d38" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><path d="M35 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 53 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 60 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 64 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Genovese basil</div>
+    <span class="pill s-thriving">🌟 Thriving</span>
+    <div class="tile-sum">Bushy; pinched for the first pesto.</div>
+    <div class="tile-meta">seen 7 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-ok" href="plants/cherokee.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Cherokee Purple"><title>Cherokee Purple</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M43 65 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Cherokee Purple</div>
+    <span class="pill s-ok">🙂 Doing fine</span>
+    <div class="tile-sum">Slower than the others, flowering now.</div>
+    <div class="tile-meta">seen 14 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-watch" href="plants/early-girl.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Early Girl"><title>Early Girl</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M44 67 q3 -2 6 0 q3 2 6 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Early Girl</div>
+    <span class="pill s-watch">👀 Keep an eye on it</span>
+    <div class="tile-sum">Growing well but brown ringed spots on two of the lowest leaves.</div>
+    <div class="tile-meta">seen 5 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-ok" href="plants/jalapeno.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Jalapeño"><title>Jalapeño</title><path d="M50 18 c4 -8 12 -10 14 -10" stroke="#3f9d4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30 c10 -10 30 -10 40 0 c6 20 0 46 -20 62 c-8 6 -12 2 -12 -4 c0 -22 -14 -36 -8 -58 z" fill="#e8503a"/><path d="M34 28 q16 -8 32 0 q-16 6 -32 0" fill="#3f9d4a"/><g transform="translate(49 52) scale(1.05) translate(-49 -52)"><circle cx="39" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="40.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="59" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="60.2" cy="46.6" r="1.2" fill="#fff"/><path d="M42 57 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="66" cy="56" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Jalapeño</div>
+    <span class="pill s-ok">🙂 Doing fine</span>
+    <div class="tile-sum">Settling in; a few new leaves since planting.</div>
+    <div class="tile-meta">seen 25 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-ok" href="plants/lettuce.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Lettuce mix"><title>Lettuce mix</title><path d="M50 92 C14 76 12 34 50 10 C88 34 86 76 50 92 z" fill="#a6e07a"/><path d="M50 90 L50 24" stroke="#4e9a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/><g transform="translate(50 56) scale(1.2) translate(-50 -56)"><circle cx="40" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="50.6" r="1.2" fill="#fff"/><circle cx="60" cy="52" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="50.6" r="1.2" fill="#fff"/><path d="M43 61 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="60" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Lettuce mix</div>
+    <span class="pill s-ok">🙂 Doing fine</span>
+    <div class="tile-sum">Still picking, but starting to stretch in the warmth. Pull by early June to give the peppers room.</div>
+    <div class="tile-meta">seen 6 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-thriving" href="plants/marigolds.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="French marigolds"><title>French marigolds</title><circle cx="77.0" cy="50.0" r="17" fill="#ffad33"/><circle cx="58.3" cy="75.7" r="17" fill="#ffad33"/><circle cx="28.2" cy="65.9" r="17" fill="#ffad33"/><circle cx="28.2" cy="34.1" r="17" fill="#ffad33"/><circle cx="58.3" cy="24.3" r="17" fill="#ffad33"/><circle cx="50" cy="50" r="25" fill="#ff7a1a"/><g transform="translate(50 51) scale(1.0) translate(-50 -51)"><path d="M35 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 55 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 59 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">French marigolds</div>
+    <span class="pill s-thriving">🌟 Thriving</span>
+    <div class="tile-sum">Flowering along the south edge.</div>
+    <div class="tile-meta">seen 25 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-struggling" href="plants/shishito.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Shishito"><title>Shishito</title><path d="M50 18 c4 -8 12 -10 14 -10" stroke="#3f9d4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30 c10 -10 30 -10 40 0 c6 20 0 46 -20 62 c-8 6 -12 2 -12 -4 c0 -22 -14 -36 -8 -58 z" fill="#e8503a"/><path d="M34 28 q16 -8 32 0 q-16 6 -32 0" fill="#3f9d4a"/><g transform="translate(49 52) scale(1.05) translate(-49 -52)"><path d="M33 42 l9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M65 42 l-9 -4" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="39" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="40.2" cy="46.6" r="1.2" fill="#fff"/><circle cx="59" cy="48" r="3.6" fill="#3b2f2a"/><circle cx="60.2" cy="46.6" r="1.2" fill="#fff"/><path d="M42 62 q7 -7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M80 18 q-5 8 0 10 q5 -2 0 -10 z" fill="#5fb7f5"/></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Shishito</div>
+    <span class="pill s-struggling">🆘 Struggling</span>
+    <div class="tile-sum">Leaves pale and curled, and aphids on the new growth.</div>
+    <div class="tile-meta">seen 3 days ago</div>
+  </div>
+</a>
+        
+          <a class="tile s-thriving" href="plants/sungold.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Sun Gold"><title>Sun Gold</title><circle cx="50" cy="56" r="36" fill="#ef4b3c"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><path d="M35 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 57 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 64 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 68 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Sun Gold</div>
+    <span class="pill s-thriving">🌟 Thriving</span>
+    <div class="tile-sum">Head-high already and setting trusses of fruit. The first ones are colouring up.</div>
+    <div class="tile-meta">seen 5 days ago</div>
+  </div>
+</a>
+        
+      </div>
+    </div>
+  
+</section>
+
+<section class="card area">
+  <h2>🪴 Patio pots
+    </h2>
+  
+  
+  
+    <div class="tiles"><a class="tile s-thriving" href="plants/climbing-rose.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Climbing rose"><title>Climbing rose</title><circle cx="77.0" cy="50.0" r="17" fill="#ff8fb1"/><circle cx="58.3" cy="75.7" r="17" fill="#ff8fb1"/><circle cx="28.2" cy="65.9" r="17" fill="#ff8fb1"/><circle cx="28.2" cy="34.1" r="17" fill="#ff8fb1"/><circle cx="58.3" cy="24.3" r="17" fill="#ff8fb1"/><circle cx="50" cy="50" r="25" fill="#ff5c8a"/><g transform="translate(50 51) scale(1.0) translate(-50 -51)"><path d="M35 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 48 q5 -7 10 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 55 q9 12 18 0 z" fill="#3b2f2a"/><path d="M46 59 q4 3 8 0" fill="#ff7b8a"/><ellipse cx="33" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="55" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g><path d="M86 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#ffd34d"/><path d="M12 70 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z" fill="#ffd34d"/></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Climbing rose</div>
+    <span class="pill s-thriving">🌟 Thriving</span>
+    <div class="tile-sum">First big flush of the year.</div>
+    <div class="tile-meta">seen 35 days ago</div>
+  </div>
+</a><a class="tile s-ok" href="plants/meyer-lemon.html">
+  
+  <div class="tile-pic">
+  <div class="noimg"><svg class="buddy" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Meyer lemon"><title>Meyer lemon</title><circle cx="50" cy="56" r="36" fill="#b8dc4a"/><path d="M50 22 l-12 -6 l8 10 l-14 2 l14 4 l-6 10 l10 -8 l10 8 l-6 -10 l14 -4 l-14 -2 l8 -10 z" fill="#3f9d4a"/><ellipse cx="36" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 36 42)"/><g transform="translate(50 60) scale(1.35) translate(-50 -60)"><circle cx="40" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="41.2" cy="54.6" r="1.2" fill="#fff"/><circle cx="60" cy="56" r="3.6" fill="#3b2f2a"/><circle cx="61.2" cy="54.6" r="1.2" fill="#fff"/><path d="M43 65 q7 7 14 0" stroke="#3b2f2a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="67" cy="64" rx="5" ry="3.2" fill="#ff8fa3" opacity=".75"/></g></svg></div>
+  </div>
+  <div class="tile-body">
+    <div class="tile-name">Meyer lemon</div>
+    <span class="pill s-ok">🙂 Doing fine</span>
+    <div class="tile-sum">New flush of glossy leaves and a lot of blossom.</div>
+    <div class="tile-meta">seen 13 days ago</div>
+  </div>
+</a></div>
+  
+</section>
+
+
+
+<section class="card minty">
+  <h2>❓ Open questions</h2>
+  <ul class="qs"><li>Is the second basil getting enough sun behind the Sun Gold?</li></ul>
+</section>
+
+
+
+
+
+</main>
+<footer>
+  Built Dec 13 2026, 11:15 AM · forecast from Open-Meteo, fetched May 15 06:00 UTC
+  · <a href="https://github.com/fredcai6/garden-manager">garden-manager</a>
+</footer>
+</body>
+</html>
