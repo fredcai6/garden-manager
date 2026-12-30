@@ -30,8 +30,11 @@ better model without touching the others.
 
 ### 1. Frames (built)
 
-One frame per second, scored for sharpness, near-duplicates collapsed (keeping
-the sharper one), then the sharpest N kept. Narration is saved as 16 kHz mono
+The video is split into equal time slots (at most N), and the sharpest frame of
+each is kept, so no stretch of the walk goes missing; near-duplicates are then
+skipped. Sharpness is judged on the sharpest patches of the picture, so a
+close-up with a blurred background still counts as sharp. `sheet-N.jpg` shows
+all of them as labelled thumbnails. Narration is saved as 16 kHz mono
 WAV. Re-encoding strips phone metadata (no GPS in the frames).
 
 ### 2. Narration (built)
@@ -41,7 +44,8 @@ kumquat" at 0:14 pins the next few seconds of frames to the kumquat with no
 vision at all. Qwen3-ASR on :8006 (the interactive pair) transcribes it. It
 gives no timestamps, so the audio is cut into pieces of about 10 s at quiet
 moments and each is transcribed on its own. The plant names go along as hints.
-Silent pieces are skipped, because the model invents a sentence for them.
+Silent pieces are skipped, because the model invents a sentence for them, and so
+are pieces where it only reads the hints back (what it does with wind and traffic).
 
 ### 3. Who's in view
 

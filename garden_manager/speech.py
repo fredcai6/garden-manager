@@ -77,6 +77,13 @@ def clean(raw: str) -> str:
     return re.sub(r"</asr_text>\s*$", "", text, flags=re.I).strip()
 
 
+def echoes_hints(text: str, names: list[str]) -> bool:
+    """With no speech to hear, the model reads the hints back: three names in a row, in order."""
+    flat = re.sub(r"\W+", " ", text.lower())
+    lowered = [re.sub(r"\W+", " ", n.lower()).strip() for n in names]
+    return any(" ".join(lowered[i : i + 3]) in flat for i in range(len(lowered) - 2))
+
+
 def ask(url: str, samples: array.array, names: list[str]) -> str:
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
@@ -107,6 +114,6 @@ def transcribe(wav: Path, url: str, names: list[str] | None = None) -> list[dict
         if max(levels[a:b]) < SILENT_RMS:
             continue
         text = ask(url, samples[a * n : b * n], names or [])
-        if text:
+        if text and not echoes_hints(text, names or []):
             out.append({"t": round(a * WINDOW_S, 1), "end": round(min(b * n, len(samples)) / RATE, 1), "text": text})
     return out

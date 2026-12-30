@@ -27,3 +27,9 @@ def test_silence_is_never_sent_and_pieces_keep_their_times(tmp_path, monkeypatch
 def test_clean_drops_the_language_wrapper():
     assert speech.clean("language English<asr_text>The lime again.</asr_text>") == "The lime again."
     assert speech.clean("plain words") == "plain words"
+
+
+def test_hints_read_back_are_not_narration():
+    names = ["Banana", "Bougainvillea (left of the door)", "Key lime", "Mint"]
+    assert speech.echoes_hints("Banana, Bougainvillea (left of the door), Key lime, Mint.", names)
+    assert not speech.echoes_hints("The key lime looks better and the mint is fine, banana too.", names)

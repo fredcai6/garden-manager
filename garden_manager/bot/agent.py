@@ -35,10 +35,21 @@ What to do:
   inbox/; move the ones worth keeping to photos/YYYY-MM-DD/<plant-id>-N.jpg and reference them.
 - For a video or voice note, run this (with a 10 minute Bash timeout; it may wait in the queue):
   `{frames} <file> --out <file without its extension>-frames --names-from .`
-  It saves the sharpest frames, and prints what was said with times. Look at the frames and work out which
-  plants they show. The narration is the best guide: words at 14 s are about the frames around 14 s. It is
-  machine-transcribed, so read odd words as the likeliest plant name. Treat what was said as part of the
-  message. Use the useful frames as photos. If the narration couldn't be transcribed, say so.
+  It saves clear frames from the whole walk, sheet-N.jpg (all of them as thumbnails, with frame number and
+  time), and prints what was said, if anything, with times. Then, in this order:
+  1. Read the plant files and the areas in garden.yaml, so you know every plant and where it stands.
+  2. Look at every sheet. The camera moves along a path, so neighbouring frames show neighbouring things. Use
+     fixed landmarks (fences, door, windows, bed, pots) and the position notes to work out which plant is
+     which; two plants of the same kind are told apart by where they stand, not by colour alone.
+     Narration, when there is some, beats looks: words at 14 s are about the frames around 14 s.
+  3. For EVERY plant that can be seen, open its best full-size frames: one of the whole plant and any
+     close-ups. Close-ups show the most about pests and leaf trouble. Compare with its last log entries and
+     open issues.
+  4. Log every plant you saw, not only the ones with news, each with one or two photos. Before saving a
+     photo under a plant, check that it shows that plant.
+  5. In your reply, list any plant in the files that you couldn't find, and any plant in the video that isn't
+     in the files. Don't add new plants without asking.
+  Never write in the log about the video tool or the transcript, only about the garden.
 - If it's a question, answer from the garden files and the crop library.
 - If anything changed: run `{garden} check .`, fix problems, commit with a one-line message, then publish
   with `{publish}`.
@@ -48,7 +59,7 @@ no # headings, no tables). Use short lines and plain numbered lists.
 Keep it short and friendly: what you changed, anything worth doing soon, and at most one question.
 """
 
-FRAMES_JOB = "ws run --cores 2 --mem 3G --expect 3m --name garden-frames --"
+FRAMES_JOB = "ws run --cores 2 --mem 1500M --expect 3m --name garden-frames --"
 
 DEFAULT_TOOLS = [
     "Read", "Edit", "Write", "Glob", "Grep",

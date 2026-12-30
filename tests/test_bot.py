@@ -99,3 +99,16 @@ def test_fetch_local_copies_the_servers_own_path(tmp_path):
     # python-telegram-bot prefixes paths it can't see on this machine with the file URL
     fetch_local(c, f"http://localhost:8081/file/bot1:x/{src}", tmp_path / "got.mp4")
     assert (tmp_path / "got.mp4").read_bytes() == b"clip"
+
+
+def test_closeup_with_blurred_background_beats_an_evenly_soft_view():
+    pytest.importorskip("PIL")
+    from PIL import Image, ImageFilter
+
+    from garden_manager.video import sharpness
+
+    noise = Image.effect_noise((640, 640), 80)
+    soft = noise.filter(ImageFilter.GaussianBlur(1.5))
+    closeup = noise.filter(ImageFilter.GaussianBlur(8))
+    closeup.paste(noise.crop((200, 200, 440, 440)), (200, 200))
+    assert sharpness(closeup) > sharpness(soft)

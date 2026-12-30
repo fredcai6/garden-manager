@@ -69,6 +69,8 @@ def cmd_frames(video: Path, out: Path, every: float, max_frames: int, names_from
     print(f"kept {len(result['frames'])} frames from {result['duration_s']:.0f}s of video -> {out}")
     for f in result["frames"]:
         print(f"  t={f['t']:6.1f}s  sharpness={f['sharpness']:7.1f}  {f['file']}")
+    if result["sheets"]:
+        print(f"sheets: {', '.join(result['sheets'])}")
     if result.get("audio"):
         print(f"audio: {result['audio']}")
     if result["transcript"]:
@@ -101,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, help="build: output folder (default <garden>/site)")
     ap.add_argument("--minutes", type=int, help="today: plan for this many minutes")
     ap.add_argument("--offline", action="store_true", help="never fetch weather; use the saved forecast")
-    ap.add_argument("--every", type=float, default=1.0, help="frames: seconds between sampled frames")
+    ap.add_argument("--every", type=float, default=1.0, help="frames: at most one frame per this many seconds")
     ap.add_argument("--max-frames", type=int, default=40, help="frames: keep at most this many")
     ap.add_argument("--names-from", type=Path, help="frames: a garden folder whose plant names help the speech recogniser")
     args = ap.parse_args(argv)
