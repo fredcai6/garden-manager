@@ -12,6 +12,9 @@ Settings come from the environment (put them in an env file for systemd):
   GARDEN_AGENT_MODEL  model for the helper (default "sonnet")
   GARDEN_PUBLISH      publish command, relative to the garden (default scripts/publish.sh)
   GARDEN_BOT_API      local Bot API server base, e.g. http://localhost:8081/bot (optional)
+  GARDEN_BOT_API_FETCH  how to copy a file off that server, with {src} and {dest}; for one in
+                      Docker: docker cp CONTAINER:{src} {dest} (default: cp {src} {dest})
+  GARDEN_ASR_URL      speech recognition for narration, e.g. http://localhost:8006/v1 (optional)
   GARDEN_BOT_STATE    where session memory lives (default ~/.local/state/garden-bot)
 """
 
@@ -48,6 +51,7 @@ def main() -> int:
         state_dir=Path(os.environ.get("GARDEN_BOT_STATE", Path.home() / ".local/state/garden-bot")),
         site_url=os.environ.get("GARDEN_SITE_URL", ""),
         api_url=os.environ.get("GARDEN_BOT_API", ""),
+        api_fetch=os.environ.get("GARDEN_BOT_API_FETCH") or BotConfig.api_fetch,
     )
     build(cfg).run_polling(allowed_updates=["message"])
     return 0

@@ -5,7 +5,7 @@ Commands answer instantly from the garden files, with no model involved:
   /status            who needs some love, plus the site link
   /new               start a fresh conversation with the helper
 
-Anything else (text, photos, albums, videos) is saved to <garden>/inbox/ and
+Anything else (text, photos, albums, videos, voice notes) is saved to <garden>/inbox/ and
 handed to the helper agent (agent.py), whose answer comes back as the reply.
 One message is handled at a time, so two quick messages can't edit the same
 files at once.
@@ -19,6 +19,8 @@ from __future__ import annotations
 import asyncio
 import datetime as dt
 import logging
+import shlex
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -52,6 +54,14 @@ class BotConfig:
     state_dir: Path
     site_url: str = ""
     api_url: str = ""  # a local Bot API server, e.g. http://localhost:8081/bot (lifts the 20 MB limit)
+    api_fetch: str = "cp {src} {dest}"  # how to copy a file from that server
+
+
+def fetch_local(cfg: BotConfig, file_path: str, dest: Path) -> None:
+    """Copy a file out of a local Bot API server, which names files by their path on its own disk."""
+    src = file_path.removeprefix(f"{cfg.api_url.replace('/bot', '/file/bot')}{cfg.token}/")
+    cmd = [part.format(src=src, dest=dest) for part in shlex.split(cfg.api_fetch)]
+    subprocess.run(cmd, check=True, capture_output=True, timeout=600)
 
 
 def chunks(text: str) -> list[str]:
@@ -86,6 +96,8 @@ def build(cfg: BotConfig) -> Application:
     builder = Application.builder().token(cfg.token).concurrent_updates(True)
     if cfg.api_url:
         builder = builder.base_url(cfg.api_url).base_file_url(cfg.api_url.replace("/bot", "/file/bot"))
+        # the local server fetches the whole file from Telegram before it answers getFile
+        builder = builder.local_mode(True).read_timeout(600)
     app = builder.build()
     sessions = Sessions(cfg.state_dir / "sessions.json")
     lock = asyncio.Lock()
@@ -138,7 +150,10 @@ def build(cfg: BotConfig) -> Application:
             return None
         path = inbox_path(kind, n, ext)
         tg_file = await context.bot.get_file(file_id)
-        await tg_file.download_to_drive(path)
+        if cfg.api_url:
+            await asyncio.to_thread(fetch_local, cfg, tg_file.file_path, path)
+        else:
+            await tg_file.download_to_drive(path)
         return str(path.relative_to(cfg.agent.garden_dir))
 
     async def keep_typing(chat_id: int, context: ContextTypes.DEFAULT_TYPE, stop: asyncio.Event) -> None:
@@ -180,12 +195,19 @@ def build(cfg: BotConfig) -> Application:
         msg = update.effective_message
         saved: list[str] = []
         too_big = False
+        if msg.video or msg.video_note or msg.document:
+            await reply(update, "Got it, having a look. 🎥 Videos take me a few minutes.")
         if msg.photo:
             p = msg.photo[-1]  # largest size
             saved.append(await download(context, p.file_id, p.file_size, "photo", len(saved) + 1, "jpg"))
         elif msg.video or msg.video_note:
             v = msg.video or msg.video_note
             path = await download(context, v.file_id, v.file_size, "video", 1, "mp4")
+            too_big = path is None
+            saved.append(path)
+        elif msg.voice or msg.audio:
+            a = msg.voice or msg.audio
+            path = await download(context, a.file_id, a.file_size, "voice", 1, "ogg" if msg.voice else "m4a")
             too_big = path is None
             saved.append(path)
         elif msg.document:
@@ -213,10 +235,16 @@ def build(cfg: BotConfig) -> Application:
             done = albums.pop(group)
             await hand_to_agent(done["update"], context, done["caption"], done["files"])
 
+    async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+        log.error("handling a message failed", exc_info=context.error)
+        if isinstance(update, Update) and update.effective_message and allowed(update):
+            await reply(update, f"Something went wrong on my side ({type(context.error).__name__}). Please send that again.")
+
+    app.add_error_handler(on_error)
     app.add_handler(CommandHandler(["start", "help"], start))
     app.add_handler(CommandHandler("today", today))
     app.add_handler(CommandHandler("status", status))
     app.add_handler(CommandHandler("new", new))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text, block=False))
-    app.add_handler(MessageHandler(filters.PHOTO | filters.VIDEO | filters.VIDEO_NOTE | filters.Document.ALL, on_media, block=False))
+    app.add_handler(MessageHandler(filters.PHOTO | filters.VIDEO | filters.VIDEO_NOTE | filters.VOICE | filters.AUDIO | filters.Document.ALL, on_media, block=False))
     return app

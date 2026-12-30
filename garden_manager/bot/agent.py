@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SESSION_IDLE = dt.timedelta(hours=2)
-TIMEOUT_S = 15 * 60
+TIMEOUT_S = 30 * 60  # a long video can wait in the queue before its frames are cut
 
 PROMPT = """You are the helper behind {owner}'s garden bot on Telegram. Your working folder is their garden
 (the files described in {manager}/docs/data-format.md). The tool lives in {manager}.
@@ -33,9 +33,12 @@ What to do:
 - If it reports something seen or done in the garden, log it by following "Logging a garden update" in
   {manager}/AGENTS.md (read it first if you haven't yet in this conversation). Attached photos are in
   inbox/; move the ones worth keeping to photos/YYYY-MM-DD/<plant-id>-N.jpg and reference them.
-- For a video, run `{garden} frames <video> --out <folder next to it>/frames`, look at the frames, work out
-  which plants they show, and use the useful frames as photos. If there's speech, audio.wav is saved but
-  can't be transcribed yet; say so if it seems to matter.
+- For a video or voice note, run this (with a 10 minute Bash timeout; it may wait in the queue):
+  `{frames} <file> --out <file without its extension>-frames --names-from .`
+  It saves the sharpest frames, and prints what was said with times. Look at the frames and work out which
+  plants they show. The narration is the best guide: words at 14 s are about the frames around 14 s. It is
+  machine-transcribed, so read odd words as the likeliest plant name. Treat what was said as part of the
+  message. Use the useful frames as photos. If the narration couldn't be transcribed, say so.
 - If it's a question, answer from the garden files and the crop library.
 - If anything changed: run `{garden} check .`, fix problems, commit with a one-line message, then publish
   with `{publish}`.
@@ -44,6 +47,8 @@ Your final message is sent to {owner} as a Telegram message in plain text: no ma
 no # headings, no tables). Use short lines and plain numbered lists.
 Keep it short and friendly: what you changed, anything worth doing soon, and at most one question.
 """
+
+FRAMES_JOB = "ws run --cores 2 --mem 3G --expect 3m --name garden-frames --"
 
 DEFAULT_TOOLS = [
     "Read", "Edit", "Write", "Glob", "Grep",
@@ -81,6 +86,7 @@ def build_prompt(cfg: AgentConfig, text: str, attachments: list[str], when: dt.d
         att = "Attachments (saved in the garden folder):\n" + "\n".join(f"  - {a}" for a in attachments) + "\n"
     publish = f"ws run --cores 1 --mem 1G --expect 3m --name garden-build -- {cfg.publish}"
     return PROMPT.format(
+        frames=f"{FRAMES_JOB} {cfg.garden_cli} frames",
         owner=cfg.owner, manager=cfg.manager_dir, garden=cfg.garden_cli, publish=publish,
         when=f"{when:%a %b} {when.day} {when:%H:%M}", text=text.strip() or "(no text)", attachments=att,
     )
