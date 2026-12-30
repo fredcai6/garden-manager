@@ -3,17 +3,20 @@
     extract_frames(video, out_dir) ->
       out_dir/frame-0007.jpg ...   sharp, visually distinct frames (EXIF-free JPEGs)
       out_dir/frames.json          [{file, t, sharpness}], plus duration and audio path
+      out_dir/sheet-1.jpg ...      the frames in order as labelled thumbnails, 20 to a sheet
       out_dir/audio.wav            16 kHz mono narration, if the video has sound
       out_dir/transcript.json      what was said and when (stage 2, speech.py), if GARDEN_ASR_URL is set
 
 A voice note works too: it has no picture, so only the audio parts come out.
 
-How frames are chosen, in plain terms: sample one frame every `every_s`
-seconds; score each for sharpness (how much edge detail it has, so motion blur
-scores low); walk through in order and, when a frame looks nearly the same as
-the last one kept, keep only the sharper of the two; finally keep the
-`max_frames` sharpest. Deciding which plant each frame shows is the next stage's
-job (see docs/video-pipeline.md).
+How frames are chosen, in plain terms: look at SAMPLES_PER_S frames a second;
+split the video into equal time slots, no more than `max_frames` of them, and
+keep the sharpest frame of each slot, so every part of the walk is covered; then
+skip a frame that looks nearly the same as the one kept before it. Sharpness is
+judged on the sharpest patches of the picture, not the whole of it: a close-up of a
+leaf has a blurred background, and it's the most useful kind of frame there is.
+Deciding which plant each frame shows is the next stage's job (see
+docs/video-pipeline.md).
 
 ffmpeg comes from the imageio-ffmpeg package (`uv sync --extra bot`), or a
 system ffmpeg on PATH.
@@ -27,12 +30,14 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageFilter, ImageStat
+from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 from . import speech
 
 HASH_SIZE = 8
 SAME_SCENE_BITS = 10  # of 64: frames closer than this count as the same view
+SAMPLES_PER_S = 4
+SHEET = 20
 
 
 def ffmpeg_exe() -> str:
@@ -48,9 +53,34 @@ def ffmpeg_exe() -> str:
 
 
 def sharpness(im: Image.Image) -> float:
+    """Edge detail in the sharpest eighth of the picture, on an 8 x 8 grid of patches."""
     small = im.convert("L")
     small.thumbnail((640, 640))
-    return ImageStat.Stat(small.filter(ImageFilter.FIND_EDGES)).var[0]
+    edges = small.filter(ImageFilter.FIND_EDGES)
+    w, h = edges.width // 8, edges.height // 8
+    patches = [ImageStat.Stat(edges.crop((x * w, y * h, (x + 1) * w, (y + 1) * h))).var[0]
+               for x in range(8) for y in range(8)]
+    return sum(sorted(patches)[-8:]) / 8
+
+
+def contact_sheets(out: Path, frames: list[dict]) -> list[str]:
+    names = []
+    for n, start in enumerate(range(0, len(frames), SHEET), 1):
+        thumbs = []
+        for f in frames[start : start + SHEET]:
+            with Image.open(out / f["file"]) as im:
+                im.thumbnail((380, 380))
+                ImageDraw.Draw(im).text((6, 4), f"{f['file'][6:10]}  {f['t']:.0f}s", fill="yellow",
+                                        stroke_width=2, stroke_fill="black", font_size=22)
+                thumbs.append(im.copy())
+        w, h = max(t.width for t in thumbs), max(t.height for t in thumbs)
+        cols = 7 if h > w else 4
+        sheet = Image.new("RGB", (w * min(cols, len(thumbs)), h * -(-len(thumbs) // cols)))
+        for i, t in enumerate(thumbs):
+            sheet.paste(t, (i % cols * w, i // cols * h))
+        sheet.save(out / f"sheet-{n}.jpg", "JPEG", quality=85)
+        names.append(f"sheet-{n}.jpg")
+    return names
 
 
 def ahash(im: Image.Image) -> int:
@@ -70,6 +100,8 @@ def extract_frames(video: str | Path, out_dir: str | Path, every_s: float = 1.0,
                    names: list[str] | None = None) -> dict:
     video, out = Path(video), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    for old in [*out.glob("frame-*.jpg"), *out.glob("sheet-*.jpg"), *out.glob("transcript.json")]:
+        old.unlink()  # from an earlier run on the same clip
     ffmpeg = ffmpeg_exe()
     duration, has_audio, has_video = _probe(ffmpeg, video)
 
@@ -78,24 +110,26 @@ def extract_frames(video: str | Path, out_dir: str | Path, every_s: float = 1.0,
     if has_video:
         subprocess.run(
             [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video),
-             "-vf", f"fps=1/{every_s},scale='min(1600,iw)':-2", "-q:v", "3", str(raw / "s-%05d.jpg")],
+             "-vf", f"fps={SAMPLES_PER_S},scale='min(1600,iw)':-2", "-q:v", "3", str(raw / "s-%05d.jpg")],
             check=True,
         )
 
-    kept: list[dict] = []
-    last_hash = None
+    slot_s = max(every_s, duration / max_frames)
+    slots: dict[int, dict] = {}
     for i, path in enumerate(sorted(raw.glob("s-*.jpg"))):
+        t = i / SAMPLES_PER_S
         with Image.open(path) as im:
-            score, h = sharpness(im), ahash(im)
-        item = {"path": path, "t": round(i * every_s, 1), "sharpness": round(score, 1), "hash": h}
-        if last_hash is not None and bin(h ^ last_hash).count("1") < SAME_SCENE_BITS:
-            if score > kept[-1]["sharpness"]:
-                kept[-1] = item
+            item = {"path": path, "t": round(t, 2), "sharpness": round(sharpness(im), 1), "hash": ahash(im)}
+        slot = min(int(t / slot_s), max_frames - 1)
+        if slot not in slots or item["sharpness"] > slots[slot]["sharpness"]:
+            slots[slot] = item
+    best: list[dict] = []
+    for item in slots.values():
+        if best and bin(item["hash"] ^ best[-1]["hash"]).count("1") < SAME_SCENE_BITS:
+            if item["sharpness"] > best[-1]["sharpness"] * 1.2:
+                best[-1] = item
         else:
-            kept.append(item)
-        last_hash = h
-
-    best = sorted(sorted(kept, key=lambda k: -k["sharpness"])[:max_frames], key=lambda k: k["t"])
+            best.append(item)
     frames = []
     for n, k in enumerate(best, 1):
         name = f"frame-{n:04d}.jpg"
@@ -111,7 +145,7 @@ def extract_frames(video: str | Path, out_dir: str | Path, every_s: float = 1.0,
                             "-vn", "-ac", "1", "-ar", "16000", str(wav)])
         audio = wav.name if r.returncode == 0 else None
 
-    result = {"video": str(video), "duration_s": duration, "every_s": every_s, "frames": frames, "audio": audio,
+    result = {"video": str(video), "duration_s": duration, "every_s": every_s, "frames": frames, "sheets": contact_sheets(out, frames), "audio": audio,
               "transcript": None, "transcript_error": None}
     if audio and speech.asr_url():
         try:  # the frames are still worth having when speech recognition is down
