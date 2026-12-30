@@ -87,3 +87,15 @@ def test_plain_strips_markdown():
     from garden_manager.bot.agent import plain
 
     assert plain("**This week:**\n## Later\n1. water") == "This week:\nLater\n1. water"
+
+
+def test_fetch_local_copies_the_servers_own_path(tmp_path):
+    pytest.importorskip("telegram")
+    from garden_manager.bot.telegram_bot import BotConfig, fetch_local
+
+    src = tmp_path / "on server.mp4"
+    src.write_bytes(b"clip")
+    c = BotConfig(token="1:x", chats=set(), agent=cfg(), state_dir=tmp_path, api_url="http://localhost:8081/bot")
+    # python-telegram-bot prefixes paths it can't see on this machine with the file URL
+    fetch_local(c, f"http://localhost:8081/file/bot1:x/{src}", tmp_path / "got.mp4")
+    assert (tmp_path / "got.mp4").read_bytes() == b"clip"

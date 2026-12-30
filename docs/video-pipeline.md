@@ -1,8 +1,9 @@
 # Walk-around videos: design
 
-**Status (2026-12-13):** stage 1 (frames) is built: `garden frames`, in
-`garden_manager/video.py`. Stages 2–5 are a design. Today the bot's helper
-does them by hand: it extracts frames, looks at them, and logs what it sees.
+**Status (2026-12-30):** stages 1 (frames, `video.py`) and 2 (narration,
+`speech.py`) are built and both run from `garden frames`. Stages 3–5 are a
+design. Today the bot's helper does them by hand: it reads the narration, looks
+at the frames, and logs what it sees.
 
 ## The goal
 
@@ -22,7 +23,7 @@ better model without touching the others.
 | # | stage | input → output | runs on |
 |---|---|---|---|
 | 1 | **Frames** (built) | video → `frames/frame-NNNN.jpg`, `frames.json` (time, sharpness), `audio.wav` | CPU (ffmpeg + Pillow) |
-| 2 | **Narration** | `audio.wav` → `transcript.json`: words with timestamps | local ASR (:8006) |
+| 2 | **Narration** (built) | `audio.wav` → `transcript.json`: about 10 s of speech per entry, with start and end times | local ASR (:8006) |
 | 3 | **Who's in view** | frames + transcript + plant roster → `visits.json`: time spans per plant, best frames per plant, crop boxes | vision model |
 | 4 | **Diagnosis** | per plant: its best frames, the narration from its span, its recent log and open issues, its crop's `problems:` → `diagnosis/<plant>.json` | vision model |
 | 5 | **Proposal** | diagnoses → `proposal.yaml`: log entries, status changes, issue updates, photo moves; summary to Telegram; apply on 👍 | text model + `garden check` |
@@ -33,13 +34,14 @@ One frame per second, scored for sharpness, near-duplicates collapsed (keeping
 the sharper one), then the sharpest N kept. Narration is saved as 16 kHz mono
 WAV. Re-encoding strips phone metadata (no GPS in the frames).
 
-### 2. Narration
+### 2. Narration (built)
 
 What you say is the cheapest and most reliable label there is: "this is the
 kumquat" at 0:14 pins the next few seconds of frames to the kumquat with no
-vision at all. Qwen3-ASR on :8006 (the interactive pair) can produce it. It
-needs timestamps, so either word timestamps from the model or ~5 s chunks
-transcribed separately.
+vision at all. Qwen3-ASR on :8006 (the interactive pair) transcribes it. It
+gives no timestamps, so the audio is cut into pieces of about 10 s at quiet
+moments and each is transcribed on its own. The plant names go along as hints.
+Silent pieces are skipped, because the model invents a sentence for them.
 
 ### 3. Who's in view
 
@@ -86,7 +88,7 @@ Apply?" A 👍 applies, commits and publishes.
 
 | stage | now | later (local) |
 |---|---|---|
-| 2 narration | — | Qwen3-ASR on :8006 |
+| 2 narration | Qwen3-ASR on :8006 | same |
 | 3, 4 vision | Claude via the bot's helper | a local vision model through the ws broker, once one is set up and benchmarked on our own photos |
 | 5 proposal | Claude via the bot's helper | local text model |
 
@@ -96,7 +98,6 @@ long clip never blocks the bot.
 ## Telegram limits
 
 The cloud Bot API lets bots download files up to 20 MB, about 15–30 s of phone
-video. The local Bot API server already running on :8081 lifts that to 2 GB.
-Moving a bot onto it means calling `logOut` once on the cloud API, then
-pointing the bot at the local server (`GARDEN_BOT_API`). Until then, short
-clips are the way.
+video. A local Bot API server lifts that to 2 GB: set `GARDEN_BOT_API`, and
+`GARDEN_BOT_API_FETCH` if the server's files aren't directly readable (in
+Docker, for example). Call `logOut` once on the cloud API before moving a bot.

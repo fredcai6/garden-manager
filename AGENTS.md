@@ -15,8 +15,9 @@ made up. Use it for tests and the public demo, and never put real data in it.
 | `garden_manager/faces.py` | the little plant characters whose faces show each plant's status |
 | `garden_manager/cli.py` | `garden check / build / today / weather / keys / frames` |
 | `garden_manager/video.py` | stage 1 of the video pipeline: sharp, distinct frames + audio from a clip |
+| `garden_manager/speech.py` | stage 2: timed narration from the audio, via a local speech recogniser (`GARDEN_ASR_URL`) |
 | `garden_manager/bot/` | the Telegram garden bot: instant commands, everything else handed to a helper agent (`claude -p`) |
-| `docs/video-pipeline.md` | the walk-around video design (stage 1 built, 2–5 designed) |
+| `docs/video-pipeline.md` | the walk-around video design (stages 1–2 built, 3–5 designed) |
 | `garden_manager/knowledge/` | crop library and regions (YAML) |
 | `docs/data-format.md` | **the file format: read this before editing any garden** |
 | `scripts/screenshot.sh` | screenshots of a built site for a visual check |
